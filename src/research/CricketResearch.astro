@@ -65,8 +65,8 @@ const tools = [
           <h2><span class="n">02</span>Stats-o-phere</h2>
           <p>Cricket fans live on numbers, but player stats in the Live app read like a spreadsheet. I looked at how fans dig into series, match and player stats, then redesigned the player stats screen.</p>
           <figure class="rx-fig">
-            <Image src={statsBoard} alt="Stats-o-phere board: series, match and player stats screens from the Cricket Australia Live app, each with a fan user story on a sticky note" widths={[680, 1360]} sizes="(max-width: 700px) 100vw, 680px" />
-            <figcaption>Mapping series, match and player stats, with a fan user story for each.</figcaption>
+            <a class="cx-zoom" href={statsBoard.src} target="_blank" rel="noopener"><Image src={statsBoard} alt="Stats-o-phere board: series, match and player stats screens from the Cricket Australia Live app, each with a fan user story on a sticky note" widths={[680, 1360, 2000]} sizes="(max-width: 700px) 100vw, 680px" quality={90} /></a>
+            <figcaption>Mapping series, match and player stats, with a fan user story for each. Click to open full size.</figcaption>
           </figure>
           <h3 class="cx-h3">What wasn’t working</h3>
           <ul class="cx-list">
@@ -86,11 +86,11 @@ const tools = [
             <p class="rx-hmw">create a player stats experience that fits the player’s role, goes from summary to depth, and is <span class="hl">fun</span> to explore?</p>
           </div>
           <h3 class="cx-h3">The redesign</h3>
-          <p>Summary cards for each format open into the full numbers, then the page goes deeper: stats by region, form over the last 10 innings, and records like the Ashes.</p>
+          <p>Summary cards for each format open into the full numbers, then the page goes deeper: stats by region, form over the last 10 innings, and records like the Ashes. Tap a screen to see it full size.</p>
           <div class="cx-screens">
-            <Image src={statsS1} alt="Player stats summary: Test, ODI and T20I cards with runs, average and strike rate" widths={[300, 600]} sizes="(max-width: 700px) 33vw, 220px" />
-            <Image src={statsS2} alt="Test card expanded to show batting, fielding and bowling numbers" widths={[300, 600]} sizes="(max-width: 700px) 33vw, 220px" />
-            <Image src={statsS3} alt="Full player page with runs by region, batting form over the last 10 innings and Ashes record" widths={[300, 600]} sizes="(max-width: 700px) 33vw, 220px" />
+            <a class="cx-zoom" href={statsS1.src} target="_blank" rel="noopener"><Image src={statsS1} alt="Player stats summary: Test, ODI and T20I cards with runs, average and strike rate" widths={[440]} sizes="(max-width: 700px) 33vw, 220px" quality={92} /></a>
+            <a class="cx-zoom" href={statsS2.src} target="_blank" rel="noopener"><Image src={statsS2} alt="Test card expanded to show batting, fielding and bowling numbers" widths={[440]} sizes="(max-width: 700px) 33vw, 220px" quality={92} /></a>
+            <a class="cx-zoom" href={statsS3.src} target="_blank" rel="noopener"><Image src={statsS3} alt="Full player page with runs by region, batting form over the last 10 innings and Ashes record" widths={[440]} sizes="(max-width: 700px) 33vw, 220px" quality={92} /></a>
           </div>
         </section>
 
@@ -194,6 +194,7 @@ const tools = [
   .cx-hmw-sm { margin: 28px 0; }
   .cx-hmw-sm .rx-hmw { font-size: clamp(20px, 2.4vw, 26px) !important; }
   .cx-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 20px 0; }
+  .cx-zoom { display: block; cursor: zoom-in; }
   .cx-screens img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #e0e0d8; background: #fff; }
   .cx-sticky--g { background: #a8e6b8; }
   .cx-sources { padding-left: 18px; font-size: 15px; line-height: 1.6; }
