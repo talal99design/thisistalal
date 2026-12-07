@@ -5,6 +5,7 @@ import Sticker from '../components/Sticker.astro';
 import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
+import CvWindow from '../components/CvWindow.astro';
 import { VARIANT } from '../variant';
 import '@fontsource/comic-neue/700.css';
 import { Image } from 'astro:assets';
@@ -28,8 +29,8 @@ const studies = [
 ---
 <Base>
   <div class="stickers hide-sm" aria-hidden="true">
-    <Sticker x="calc(50% + 440px)" y="1455px" rotate={6}>🏔️<span>K2 soon…</span></Sticker>
-    <Sticker x="calc(50% + 360px)" y="768px" rotate={-4}>✏️<span>IA nerd</span></Sticker>
+    {VARIANT !== 'cricket' && <Sticker x="calc(50% + 440px)" y="1455px" rotate={6}>🏔️<span>K2 soon…</span></Sticker>}
+    {VARIANT !== 'cricket' && <Sticker x="calc(50% + 360px)" y="768px" rotate={-4}>✏️<span>IA nerd</span></Sticker>}
     <Sticker x="calc(50% - 660px)" y="1900px" rotate={-8}>🏃‍♂️<span>marathoner</span></Sticker>
   </div>
 
@@ -76,13 +77,13 @@ const studies = [
         </div>
       </div>
       <div class="cta-row hero-cta">
-          <a class="btn btn--light" href="#work">See my work ↓</a>
+          <a class="btn btn--light" href={VARIANT === 'cricket' ? '#cricket' : '#work'}>See my work ↓</a>
           <a class="btn" href="mailto:talalathar.au@gmail.com">Get in touch</a>
         </div>
     </div>
   </Window>
 
-  {VARIANT === 'cricket' ? <CricketBanner /> : <EqlBanner />}
+  {VARIANT === 'cricket' ? <><CricketBanner /><CvWindow /></> : <EqlBanner />}
 
   <h2 class="folder-label" id="work"><span class="folder" aria-hidden="true">📁</span> Case studies</h2>
 
