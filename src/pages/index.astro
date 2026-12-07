@@ -5,7 +5,7 @@ import Sticker from '../components/Sticker.astro';
 import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
-import CvWindow from '../components/CvWindow.astro';
+import CvPad from '../components/CvPad.astro';
 import { VARIANT } from '../variant';
 import '@fontsource/comic-neue/700.css';
 import { Image } from 'astro:assets';
@@ -83,7 +83,7 @@ const studies = [
     </div>
   </Window>
 
-  {VARIANT === 'cricket' ? <><CricketBanner /><CvWindow /></> : <EqlBanner />}
+  {VARIANT === 'cricket' ? <><CricketBanner /><CvPad /></> : <EqlBanner />}
 
   <h2 class="folder-label" id="work"><span class="folder" aria-hidden="true">📁</span> Case studies</h2>
 
