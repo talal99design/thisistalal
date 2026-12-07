@@ -6,6 +6,12 @@ import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
 import CvPad from '../components/CvPad.astro';
+import Sprinkle from '../components/Sprinkle.astro';
+import stBat from '../assets/cricket/stickers/st-bat.png';
+import stCa from '../assets/cricket/stickers/st-ca.png';
+import stCap from '../assets/cricket/stickers/st-cap.png';
+import stStumps from '../assets/cricket/stickers/st-stumps.png';
+
 import { VARIANT } from '../variant';
 import '@fontsource/comic-neue/700.css';
 import { Image } from 'astro:assets';
@@ -83,7 +89,18 @@ const studies = [
     </div>
   </Window>
 
-  {VARIANT === 'cricket' ? <><CricketBanner /><CvPad /></> : <EqlBanner />}
+  {VARIANT === 'cricket' ? <>
+    <div class="sprinkle">
+      <Sprinkle src={stBat} alt="Cricket bat sticker" w={150} cls="hide-sm" style="--r:18deg; right:-100px; top:60px" />
+      <Sprinkle src={stCa} alt="Cricket Australia logo sticker" w={120} style="--r:-8deg; right:120px; top:10px" />
+    </div>
+    <CricketBanner />
+    <div class="sprinkle">
+      <Sprinkle src={stCap} alt="Baggy green cap sticker" w={170} style="--r:-10deg; left:-110px; top:-150px" />
+      <Sprinkle src={stStumps} alt="Stumps sticker" w={100} cls="hide-sm" style="--r:8deg; right:-40px; top:-90px" />
+    </div>
+    <CvPad />
+  </> : <EqlBanner />}
 
   <h2 class="folder-label" id="work"><span class="folder" aria-hidden="true">📁</span> Case studies</h2>
 

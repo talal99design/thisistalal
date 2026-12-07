@@ -5,6 +5,9 @@ import { Image } from 'astro:assets';
 import p1 from '../assets/cv/cv-1.png';
 import p2 from '../assets/cv/cv-2.png';
 import pdf from '../assets/cv/Talal-Athar-CV.pdf?url';
+import Sprinkle from './Sprinkle.astro';
+import stZing from '../assets/cricket/stickers/st-zing.png';
+import stDuck from '../assets/cricket/stickers/st-duck.png';
 const clip = '<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M8 18V50a6 6 0 0 0 12 0V12A10 10 0 0 0 0 12v40a12 12 0 0 0 24 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 ---
 <h2 class="folder-label" id="cv"><span class="folder" aria-hidden="true">📄</span> My CV</h2>
@@ -13,6 +16,8 @@ const clip = '<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M8 18V50a6 6 
     <span class="pc pc1" set:html={clip} /><span class="pc pc2" set:html={clip} /><span class="pc pc3" set:html={clip} />
     <span class="pc pc4" set:html={clip} /><span class="pc pc5" set:html={clip} /><span class="pc pc6" set:html={clip} />
     <div class="pen" aria-hidden="true"><i></i></div>
+    <Sprinkle src={stZing} alt="Light-up Zing stumps sticker" w={80} cls="hide-md" style="--r:-12deg; left:calc(50% - 600px); top:38%" />
+    <Sprinkle src={stDuck} alt="Batting duck sticker" w={190} cls="hide-md" style="--r:6deg; left:calc(50% - 680px); bottom:8%" />
 
     <div class="pad">
       <div class="pad-top" aria-hidden="true"></div>
