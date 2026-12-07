@@ -3,20 +3,16 @@ import Base from '../layouts/Base.astro';
 import '../styles/research.css';
 import { Image } from 'astro:assets';
 import jerseyThumb from '../assets/cricket/jersey-wheel-thumb.png';
-import statsBoard from '../assets/cricket/stats-o-phere.png';
 import jerseyPoster from '../assets/cricket/jersey-wheel-poster.jpg';
 import jerseyVideo from '../assets/cricket/jersey-wheel.mp4?url';
-const JERSEY_URL = 'https://claude.ai/artifact/2tRjLteQMnX6J6QSsw6Vwb';
+import stumpedPoster from '../assets/cricket/stumped-poster.jpg';
+import stumpedVideo from '../assets/cricket/stumped.mp4?url';
+const STUMPED_URL = 'https://claude.ai/artifact/2tRjLteQMnX6J6QSsw6Vwb';
 
 const toc = [
   ['where', 'Where community cricket lives'],
-  ['numbers', 'The game in numbers'],
-  ['problem', 'The problem'],
-  ['sam', 'Meet Sam'],
-  ['prototypes', 'My prototypes'],
-  ['support', 'How I’d support clubs'],
-  ['questions', 'Open questions'],
-  ['sources', 'Sources'],
+  ['jersey', 'Jersey Wheel'],
+  ['stumped', 'Stumped'],
 ];
 
 const tools = [
@@ -30,52 +26,15 @@ const tools = [
   { n: 'Cricket Australia Live', d: 'Where the same people follow the elite game' },
 ];
 
-const stats = [
-  { v: '3,500', l: 'clubs', s: 1 },
-  { v: '300,000', l: 'participants a year', s: 1 },
-  { v: '8,000', l: 'matches every weekend', s: 1 },
-  { v: '70%', l: 'of matches now scored live', s: 1 },
-  { v: '2M', l: 'data points from live scoring each weekend', s: 1 },
-  { v: '1M+', l: 'Australians using the Cricket Australia Live app each summer', s: 2 },
-];
-
-const steps = [
-  { t: 'Registration week', icon: '📝',
-    p: 'Before the season, parents message Sam asking how to register. Registrations arrive in hundreds of thousands, in short windows. PlayHQ describes how legacy systems used to buckle at exactly this moment. The platform now copes, but the questions still land on the volunteer.' },
-  { t: 'Six tabs open', icon: '🗂️',
-    p: 'Sam keeps the club running across PlayHQ, the PlayCricket app, CricketPlus logins, OfficialsHQ for umpires and the Cricket Blast setup for juniors, with two help centres to search when something breaks. Each tool makes sense alone. Together they’re a lot to hold in your head on a Wednesday night.' },
-  { t: 'Saturday, 8:30am', icon: '📱',
-    p: 'A parent who has never scored before is handed a device with eScore on it. Seventy per cent of community matches are now scored live, so that parent is part of the product whether they planned to be or not. Confidence in the first ten minutes decides whether the scorecard is right at stumps.' },
-  { t: 'Family on the boundary, and at home', icon: '👨‍👩‍👧',
-    p: 'Live scoring means grandparents can follow from home. Cricket Australia has talked about notifying parents when their child is about to bat. Small moments like that are what make families stay for another season.' },
-  { t: 'The AGM', icon: '🙋',
-    p: 'At season’s end, the club needs someone to take over Sam’s jobs. Research for Cricket Australia found high volunteer turnover, and resources spread across several platforms. When the knowledge lives in one person’s head, it leaves with them.' },
-];
-
-const support = [
-  { k: 'Listen', p: 'Treat every support ticket and every Saturday phone call as research. Tag them by tool and by moment in the season, so patterns show up in weeks, not years.' },
-  { k: 'Fix the guide first', p: 'If ten clubs ask the same question, the answer belongs in the product or at the top of the guide, written in plain language with a screenshot.' },
-  { k: 'Teach in the room', p: 'Short, hands-on sessions before the season: practice scoring an over with the eScore demo, register a test player, find the help centre. I’ve run workshops like this for 600+ people at Telenor.' },
-  { k: 'Close the loop', p: 'Bring the patterns back to the product teams with evidence, then tell clubs what changed. Volunteers keep giving feedback when they can see it was used.' },
-];
-
-const sources = [
-  ['PlayHQ: How Cricket Australia transformed community sport at scale', 'https://get.playhq.com/customer-success-stories/how-cricket-australia-transformed-community-sport-at-scale'],
-  ['Cricket Australia Live app brings AI-powered storytelling to cricket fans (CricExec, Apr 2026)', 'https://www.cricexec.com/cricket-australia-live-app-brings-ai-powered-storytelling-to-cricket-fans/689572246/'],
-  ['From grassroots to elite: Cricket Australia, AI and cloud (Microsoft Source Asia, Jan 2025)', 'https://news.microsoft.com/source/asia/features/from-grassroots-to-elite-how-cricket-australia-is-scoring-better-digital-experiences-with-ai-and-cloud-technology/'],
-  ['Play.Cricket club support guide', 'https://play.cricket.com.au/community/resources/club-admin/support-guide'],
-  ['The Wicket, September 2025 (CricketPlus, PlayHQ, eScore)', 'https://play.cricket.com.au/news/4363092/the-wicket-september-2025'],
-  ['Kinlab: Redesigning grassroots cricket', 'https://www.kinlab.com.au/work/cricket-australia'],
-];
 ---
-<Base title="My research on Cricket Australia · Talal Athar" description="Talal’s research on community cricket’s digital tools: the volunteer’s toolkit, a match day journey, and how he’d support clubs.">
+<Base title="My research on Cricket Australia · Talal Athar" description="Talal’s concepts for Cricket Australia: where community cricket lives, plus two Live app prototypes, Jersey Wheel and Stumped.">
   <div class="rx-progress cx-progress" aria-hidden="true"><span></span></div>
   <article class="rx cx">
     <header class="rx-head">
       <a class="rx-back" href="/">← Back to homepage</a>
       <p class="rx-kicker"><span class="ca-chip">Cricket Australia</span> Research · written for the Community Digital Support role</p>
       <h1>Making Saturday <span class="hl">easy</span> for the people who run it</h1>
-      <p class="rx-lede">Community cricket runs on volunteers: the club secretary, the team manager, the parent who scores. I’m applying to support them, so I wanted to understand their digital world from the outside first. This is my working research, built from public sources and my own time around Melbourne sport. It’s a starting point for a conversation, not a conclusion.</p>
+      <p class="rx-lede">Community cricket runs on volunteers: the club secretary, the team manager, the parent who scores. I’m applying to support them, so I started by mapping their digital world. Then, because volunteers are fans too, I prototyped two concepts for the Cricket Australia Live app.</p>
       <nav class="rx-anchors" aria-label="On this page">
         {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
       </nav>
@@ -97,88 +56,33 @@ const sources = [
           <p class="rx-aside">The good news: CricketPlus is already a single login across these tools. The next step is making them feel like one place to the volunteer, too.</p>
         </section>
 
-        <section id="numbers">
-          <h2><span class="n">02</span>The game in numbers</h2>
-          <p>Every figure here comes from a public source, listed at the bottom of the page.</p>
-          <div class="cx-stats">
-            {stats.map((s) => <div class="cx-stat"><b>{s.v}</b><span>{s.l}</span><sup>{s.s === 1 ? 'PlayHQ' : 'CricExec'}</sup></div>)}
-          </div>
-          <p>Seventy per cent live scoring is a big shift. It also means thousands of first-time scorers every weekend, and each of them is a support moment.</p>
-        </section>
-
-        <section id="problem" class="rx-problem cx-problem">
-          <p class="rx-label">Problem statement</p>
-          <p class="rx-hmw">How might we make community cricket’s digital tools as <span class="hl">easy</span> as turning up on a Saturday, for the volunteers who keep the game going?</p>
-        </section>
-
-        <section id="sam">
-          <h2><span class="n">03</span>Meet Sam</h2>
-          <p>To make this concrete, I followed one volunteer through a season. Sam is illustrative, built from the sources below and from my own volunteering at Footscray Hockey Club and the Melbourne Marathon. Sam is secretary, team manager and, on a bad week, the scorer.</p>
-          <ol class="rx-steps cx-steps">
-            {steps.map((s, i) => (
-              <li>
-                <span class="rx-dot">{i + 1}</span>
-                <div>
-                  <h3><span aria-hidden="true">{s.icon}</span> {s.t}</h3>
-                  <p>{s.p}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p class="rx-aside">Every step is a moment where a volunteer gave up their time, and the tools either gave some back or took more.</p>
-        </section>
-
-        <section id="prototypes">
-          <h2><span class="n">04</span>My prototypes</h2>
-          <p>Volunteers are also fans. Before mapping the club side, I spent time inside the Cricket Australia Live app and built two explorations of my own.</p>
-
+        <section id="jersey">
+          <h2><span class="n">02</span>Jersey Wheel</h2>
           <div class="cx-proto">
             <div class="cx-proto-media">
               <video class="cx-video" src={jerseyVideo} poster={jerseyPoster.src} controls muted loop playsinline preload="metadata" width="560" height="888"></video>
             </div>
             <div class="cx-proto-copy">
-              <p class="cx-tag">App concept · interactive prototype</p>
-              <h3>Jersey Wheel</h3>
+              <p class="cx-tag">App concept · prototype</p>
               <p>A new feature inside the Cricket Australia Live app: spin a ball-shaped wheel through 34 years of World Cup jerseys, from 1992 to 2026. Tap a jersey to inspect it, read its story, rate it and relive iconic memories.</p>
               <p>Fans then pick their “Gold 3”, their three favourite jerseys, and share them as an Instagram story. It turns cricket history into something people want to collect and post.</p>
-              <a class="btn" href={JERSEY_URL} target="_blank" rel="noopener">Try the prototype <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-
-          <figure class="rx-fig cx-board">
-            <Image src={statsBoard} alt="Stats-o-phere board: series, match and player stats screens from the Cricket Australia Live app, each with a fan user story on a sticky note" widths={[680, 1360]} sizes="(max-width: 700px) 100vw, 680px" />
-            <figcaption><b>Stats-o-phere.</b> How fans dig into numbers in the Live app, split into series, match and player stats, with a user story for each. “As a fan, I want to have the ‘feel’ of the match by going through data.”</figcaption>
-          </figure>
         </section>
 
-        <section id="support">
-          <h2><span class="n">05</span>How I’d support clubs</h2>
-          <p>Digital support is product design with the feedback loop turned up. Here’s how I’d run it.</p>
-          <div class="cx-loop">
-            {support.map((s, i) => <div class="cx-loop-step"><span>{i + 1}</span><b>{s.k}</b><p>{s.p}</p></div>)}
+        <section id="stumped">
+          <h2><span class="n">03</span>Stumped</h2>
+          <div class="cx-proto">
+            <div class="cx-proto-media">
+              <video class="cx-video" src={stumpedVideo} poster={stumpedPoster.src} controls muted loop playsinline preload="metadata" width="560" height="1160"></video>
+            </div>
+            <div class="cx-proto-copy">
+              <p class="cx-tag">App concept · interactive prototype</p>
+              <p>Three stats, three answers. Each week the Live app asks fans about cricket’s wildest stat lines, like Lara’s 400 not out or Murali’s 800 Test wickets.</p>
+              <p>Every answer reveals the story behind the number. Get all three right and you unlock that week’s jersey badge for your fan profile, then share it to your Instagram story.</p>
+              <a class="btn" href={STUMPED_URL} target="_blank" rel="noopener">Play the prototype <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="rx-stickies">
-            <div class="rx-sticky cx-sticky" style="--r:-2deg"><b>What I bring</b><ul><li>5+ years designing products</li><li>User interviews and usability testing</li><li>Training people on digital tools</li></ul></div>
-            <div class="rx-sticky cx-sticky cx-sticky--g" style="--r:2deg"><b>Ready for clubs</b><ul><li>Working with Children Check (VIC)</li><li>Australian PR, full working rights</li><li>Basic eScore, and a Live app regular</li></ul></div>
-          </div>
-        </section>
-
-        <section id="questions">
-          <h2><span class="n">06</span>Open questions I’d bring to the team</h2>
-          <p>These came up while mapping and I don’t have answers yet. They’re what I’d want to dig into first.</p>
-          <ul class="rx-qs">
-            <li><b>Where do volunteers get stuck most?</b> Which tool and which week of the season generate the most help requests?</li>
-            <li><b>First-time scorers.</b> What does a new scorer need in their first ten minutes with eScore to finish the match with a correct scorecard?</li>
-            <li><b>Handing over the club.</b> How could a club pass its setup and know-how to next season’s committee without starting from scratch?</li>
-            <li><b>Families as fans.</b> How do live scores and alerts for parents turn a junior season into a reason to come back next year?</li>
-          </ul>
-        </section>
-
-        <section id="sources">
-          <h2><span class="n">07</span>Sources</h2>
-          <ul class="cx-sources">
-            {sources.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a></li>)}
-          </ul>
         </section>
 
         <footer class="rx-end">

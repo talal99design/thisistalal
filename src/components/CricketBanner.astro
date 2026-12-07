@@ -2,10 +2,10 @@
 import Window from './Window.astro';
 import { Image } from 'astro:assets';
 import jersey from '../assets/cricket/jersey-wheel-thumb.png';
-import stats from '../assets/cricket/stats-o-phere.png';
+import stumped from '../assets/cricket/stumped-poster.jpg';
 const Ball = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c8102e" stroke="#0a0a0a" stroke-width="1.6"/><path d="M6.5 4.6c3 4.4 3 10.4 0 14.8M17.5 4.6c-3 4.4-3 10.4 0 14.8" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="1.6 1.6"/></svg>';
 ---
-<h2 class="folder-label" id="cricket"><span class="folder" aria-hidden="true">🏏</span> For the Cricket Australia team</h2>
+<h2 class="folder-label" id="cricket"><span class="folder" aria-hidden="true">🏏</span> My concepts for Cricket Australia</h2>
 <div class="study-link ca-link" data-href="/cricket-australia" data-cursor="view research">
 <Window title="community_cricket_research.fig" class="ca-win">
   <div class="ca">
@@ -18,18 +18,18 @@ const Ball = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12
     </div>
     <div class="ca-cards" aria-label="Research highlights">
       <figure class="ca-card c0" style="--t:-6deg">
-        <div class="ca-thumb ca-thumb--img"><Image src={stats} alt="" widths={[300, 600]} sizes="300px" /></div>
-        <figcaption><strong>Stats-o-phere</strong><span>How fans dig into match data</span></figcaption>
+        <div class="ca-thumb ca-thumb--tools" aria-hidden="true">
+          <span>PlayHQ</span><span>eScore</span><span>PlayCricket app</span><span>CricketPlus</span><span>OfficialsHQ</span><span>Cricket Blast</span>
+        </div>
+        <figcaption><strong>Where community cricket lives</strong><span>The club volunteer’s toolkit</span></figcaption>
       </figure>
       <figure class="ca-card c1" style="--t:3deg">
         <div class="ca-thumb ca-thumb--img ca-thumb--jersey"><Image src={jersey} alt="" widths={[300, 600]} sizes="300px" /></div>
-        <figcaption><strong>Jersey Wheel</strong><span>App concept, interactive prototype</span></figcaption>
+        <figcaption><strong>Jersey Wheel</strong><span>Spin through World Cup jerseys</span></figcaption>
       </figure>
       <figure class="ca-card c2" style="--t:-2deg">
-        <div class="ca-thumb ca-thumb--sat" aria-hidden="true">
-          <i>☀️ 8:30</i><i>📋 Team sheet</i><i>📱 eScore</i><i>👨‍👩‍👧 Parents</i>
-        </div>
-        <figcaption><strong>Sam’s Saturday</strong><span>A volunteer’s match day, step by step</span></figcaption>
+        <div class="ca-thumb ca-thumb--img ca-thumb--stumped"><Image src={stumped} alt="" widths={[300, 560]} sizes="300px" /></div>
+        <figcaption><strong>Stumped</strong><span>Weekly stats quiz, interactive prototype</span></figcaption>
       </figure>
       <span class="ca-ball b2" set:html={Ball} />
     </div>
