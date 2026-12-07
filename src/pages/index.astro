@@ -127,7 +127,7 @@ const studies = [
     const loop = () => { x += (tx - x) * 0.22; y += (ty - y) * 0.22; cur.style.translate = `${x}px ${y}px`; raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0; };
     document.querySelectorAll<HTMLElement>('.study-link').forEach((card) => {
       card.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a')) location.href = card.dataset.href!; });
-      if (!fine) return;
+      if (!fine || 'nocursor' in card.dataset) return;
       card.addEventListener('pointerenter', (e) => { label.textContent = card.dataset.cursor || 'read case study'; tx = x = e.clientX; ty = y = e.clientY; cur.classList.add('on'); loop(); });
       card.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
       card.addEventListener('pointerleave', () => cur.classList.remove('on'));
