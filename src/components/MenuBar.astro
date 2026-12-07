@@ -1,8 +1,9 @@
 ---
+import { RESEARCH } from '../variant';
 const path = Astro.url.pathname;
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/eql', label: 'EQL Research' },
+  { href: `/${RESEARCH.slug}`, label: RESEARCH.label },
   { href: '/contact', label: 'Reach Out' },
 ];
 ---

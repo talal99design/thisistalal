@@ -4,6 +4,8 @@ import Window from '../components/Window.astro';
 import Sticker from '../components/Sticker.astro';
 import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
+import CricketBanner from '../components/CricketBanner.astro';
+import { VARIANT } from '../variant';
 import { Image } from 'astro:assets';
 import hero from '../assets/hero-mcg.jpg';
 import trikl from '../assets/trikl-screens.png';
@@ -50,6 +52,12 @@ const studies = [
             <span class="pr-sub">Full working rights</span>
             <span class="pr-stamp" aria-hidden="true">✓ APPROVED</span>
           </div>
+          {VARIANT === 'cricket' && (
+            <div class="sticker b-wwcc" data-drag style="--r:-3deg" title="Drag me">
+              <span class="wwcc-ic" aria-hidden="true">✓</span>
+              <span class="wwcc-txt"><b>Working with Children Check</b>Victoria · current to Dec 2031</span>
+            </div>
+          )}
           <div class="sticker b-exp" data-drag style="--r:-7deg" title="Drag me">
             <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
           </div>
@@ -66,7 +74,7 @@ const studies = [
     </div>
   </Window>
 
-  <EqlBanner />
+  {VARIANT === 'cricket' ? <CricketBanner /> : <EqlBanner />}
 
   <h2 class="folder-label" id="work"><span class="folder" aria-hidden="true">📁</span> Case studies</h2>
 
