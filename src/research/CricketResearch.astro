@@ -3,9 +3,17 @@ import Base from '../layouts/Base.astro';
 import '../styles/research.css';
 import { Image } from 'astro:assets';
 import statsBoard from '../assets/cricket/stats-o-phere.png';
-import statsS1 from '../assets/cricket/stats-screen-1.png';
-import statsS2 from '../assets/cricket/stats-screen-2.png';
-import statsS3 from '../assets/cricket/stats-screen-3.png';
+import hifi1 from '../assets/cricket/hifi-1-start.png';
+import hifi2 from '../assets/cricket/hifi-2-batting.png';
+import hifi3 from '../assets/cricket/hifi-3-bowling.png';
+import hifi4 from '../assets/cricket/hifi-4-test.png';
+const STATS_PROTO = 'https://www.figma.com/proto/XeSdyfqiYJ5IspYDQOt2cn/hi-fi?node-id=1-453&p=f&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A453&show-proto-sidebar=1&page-id=0%3A1';
+const hifiFlow = [
+  { img: hifi1, step: 'Start', note: 'One summary table for every format, side by side: Test, ODI, T20I and BBL. The numbers are flipped 90° so fans compare formats at a glance.', alt: 'Player stats start screen: batting, fielding and bowling summaries with Test, ODI, T20I and BBL as columns' },
+  { img: hifi2, step: 'View more: batting', note: 'Tapping “View more” opens the full batting and fielding numbers without leaving the page.', alt: 'Batting and fielding summary expanded to show highest score, not outs, 4s, 6s, catches, run outs and stumpings' },
+  { img: hifi3, step: 'View more: bowling', note: 'Bowling expands the same way, so the screen starts light and goes deep only when asked.', alt: 'Bowling summary expanded to show 10-fers, overs, maidens and runs against' },
+  { img: hifi4, step: 'Into a format', note: 'The tab bar drops into one format, here Test: summary card, every number, runs by region, last 10 innings and the Ashes record.', alt: 'Test tab: summary card, batting numbers, runs by region globe, batting form over last 10 innings and Ashes record' },
+];
 import jerseyThumb from '../assets/cricket/jersey-wheel-thumb.png';
 import jerseyPoster from '../assets/cricket/jersey-wheel-poster.jpg';
 import jerseyVideo from '../assets/cricket/jersey-wheel.mp4?url';
@@ -85,13 +93,18 @@ const tools = [
             <p class="rx-label">How might we</p>
             <p class="rx-hmw">create a player stats experience that fits the player’s role, goes from summary to depth, and is <span class="hl">fun</span> to explore?</p>
           </div>
-          <h3 class="cx-h3">The redesign</h3>
-          <p>Summary cards for each format open into the full numbers, then the page goes deeper: stats by region, form over the last 10 innings, and records like the Ashes. Tap a screen to see it full size.</p>
-          <div class="cx-screens">
-            <a class="cx-zoom" href={statsS1.src} target="_blank" rel="noopener"><Image src={statsS1} alt="Player stats summary: Test, ODI and T20I cards with runs, average and strike rate" widths={[440]} sizes="(max-width: 700px) 33vw, 220px" quality={92} /></a>
-            <a class="cx-zoom" href={statsS2.src} target="_blank" rel="noopener"><Image src={statsS2} alt="Test card expanded to show batting, fielding and bowling numbers" widths={[440]} sizes="(max-width: 700px) 33vw, 220px" quality={92} /></a>
-            <a class="cx-zoom" href={statsS3.src} target="_blank" rel="noopener"><Image src={statsS3} alt="Full player page with runs by region, batting form over the last 10 innings and Ashes record" widths={[440]} sizes="(max-width: 700px) 33vw, 220px" quality={92} /></a>
-          </div>
+          <h3 class="cx-h3">The redesign: hi-fi, start and flow 1</h3>
+          <p>The player stats screen goes from summary to depth. It starts with every format in one table, opens up on request, then lets fans drop into a single format for the full story. Tap a screen to see it full size.</p>
+          <ol class="cx-flow">
+            {hifiFlow.map((s, i) => (
+              <li>
+                <a class="cx-zoom" href={s.img.src} target="_blank" rel="noopener"><Image src={s.img} alt={s.alt} widths={[440]} sizes="(max-width: 700px) 50vw, 220px" quality={92} /></a>
+                <p class="cx-flow-step"><span>{i + 1}</span>{s.step}</p>
+                <p class="cx-flow-note">{s.note}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="cx-proto-cta"><a class="btn" href={STATS_PROTO} target="_blank" rel="noopener">Try the Figma prototype <span aria-hidden="true">↗</span></a></p>
         </section>
 
         <section id="jersey">
@@ -193,9 +206,14 @@ const tools = [
   .cx-list { margin: 0 0 16px; padding-left: 20px; font-size: 17px; line-height: 1.6; }
   .cx-hmw-sm { margin: 28px 0; }
   .cx-hmw-sm .rx-hmw { font-size: clamp(20px, 2.4vw, 26px) !important; }
-  .cx-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 20px 0; }
   .cx-zoom { display: block; cursor: zoom-in; }
-  .cx-screens img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #e0e0d8; background: #fff; }
+  .cx-flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; margin: 20px 0; }
+  .cx-flow img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #e0e0d8; background: #fff; display: block; }
+  .cx-flow li p.cx-flow-step { margin: 10px 0 4px; font-weight: 700; font-size: 15px; line-height: 1.25; display: flex; align-items: center; gap: 6px; }
+  .cx-flow li p.cx-flow-step span { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #0b4a3f; color: #ffcd00; font-size: 11px; }
+  .cx-flow li p.cx-flow-note { margin: 0; font-size: 13px; line-height: 1.45; color: #555; }
+  .cx-proto-cta { margin: 8px 0 0; }
+  @media (max-width: 700px) { .cx-flow { grid-template-columns: 1fr 1fr; } }
   .cx-sticky--g { background: #a8e6b8; }
   .cx-sources { padding-left: 18px; font-size: 15px; line-height: 1.6; }
   .cx-sources a { color: #0b4a3f; }
