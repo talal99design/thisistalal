@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/research.css';
+import { Image } from 'astro:assets';
+import statsBoard from '../assets/cricket/stats-o-phere.png';
+import statsS1 from '../assets/cricket/stats-screen-1.png';
+import statsS2 from '../assets/cricket/stats-screen-2.png';
+import statsS3 from '../assets/cricket/stats-screen-3.png';
+import jerseyThumb from '../assets/cricket/jersey-wheel-thumb.png';
+import jerseyPoster from '../assets/cricket/jersey-wheel-poster.jpg';
+import jerseyVideo from '../assets/cricket/jersey-wheel.mp4?url';
+import stumpedPoster from '../assets/cricket/stumped-poster.jpg';
+import stumpedVideo from '../assets/cricket/stumped.mp4?url';
+const STUMPED_URL = 'https://claude.ai/artifact/2tRjLteQMnX6J6QSsw6Vwb';
+
+const toc = [
+  ['where', 'Where community cricket lives'],
+  ['stats', 'Stats-o-phere'],
+  ['jersey', 'Jersey Wheel'],
+  ['stumped', 'Stumped'],
+];
+
+const tools = [
+  { n: 'PlayHQ', d: 'Registrations, club admin, teams and fixtures' },
+  { n: 'eScore', d: 'Ball-by-ball scoring on match day' },
+  { n: 'PlayCricket app', d: 'For players, coaches, umpires, admins and parents' },
+  { n: 'CricketPlus', d: 'One login across cricket apps and websites' },
+  { n: 'OfficialsHQ', d: 'Umpire registration' },
+  { n: 'Cricket Blast', d: 'Junior program setup and registration' },
+  { n: 'Help centres', d: 'PlayCricket support and the PlayHQ support centre' },
+  { n: 'Cricket Australia Live', d: 'Where the same people follow the elite game' },
+];
+
+---
+<Base title="My research on Cricket Australia · Talal Athar" description="Talal’s concepts for Cricket Australia: where community cricket lives, plus two Live app prototypes, Jersey Wheel and Stumped.">
+  <div class="rx-progress cx-progress" aria-hidden="true"><span></span></div>
+  <article class="rx cx">
+    <header class="rx-head">
+      <a class="rx-back" href="/">← Back to homepage</a>
+      <p class="rx-kicker"><span class="ca-chip">Cricket Australia</span> Research · written for the Community Digital Support role</p>
+      <h1>Making Saturday <span class="hl">easy</span> for the people who run it</h1>
+      <p class="rx-lede">Community cricket runs on volunteers: the club secretary, the team manager, the parent who scores. I’m applying to support them, so I started by mapping their digital world. Then, because volunteers are fans too, I explored three ideas for the Cricket Australia Live app.</p>
+      <nav class="rx-anchors" aria-label="On this page">
+        {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+    </header>
+
+    <div class="rx-grid">
+      <aside class="rx-toc" aria-label="Contents">
+        <p>Contents</p>
+        <ol>{toc.map(([id, label]) => <li><a href={`#${id}`} data-toc={id}>{label}</a></li>)}</ol>
+      </aside>
+
+      <div class="rx-body">
+        <section id="where">
+          <h2><span class="n">01</span>Where community cricket lives</h2>
+          <p>Fans meet Cricket Australia through the Test summer and the Cricket Australia Live app. Clubs meet it through a different set of tools, the ones that turn a Saturday into a scorecard. One volunteer often touches all of them.</p>
+          <div class="cx-tools">
+            {tools.map((t) => <div class="cx-tool"><b>{t.n}</b><span>{t.d}</span></div>)}
+          </div>
+          <p class="rx-aside">The good news: CricketPlus is already a single login across these tools. The next step is making them feel like one place to the volunteer, too.</p>
+        </section>
+
+        <section id="stats">
+          <h2><span class="n">02</span>Stats-o-phere</h2>
+          <p>Cricket fans live on numbers, but player stats in the Live app read like a spreadsheet. I looked at how fans dig into series, match and player stats, then redesigned the player stats screen.</p>
+          <figure class="rx-fig">
+            <Image src={statsBoard} alt="Stats-o-phere board: series, match and player stats screens from the Cricket Australia Live app, each with a fan user story on a sticky note" widths={[680, 1360]} sizes="(max-width: 700px) 100vw, 680px" />
+            <figcaption>Mapping series, match and player stats, with a fan user story for each.</figcaption>
+          </figure>
+          <h3 class="cx-h3">What wasn’t working</h3>
+          <ul class="cx-list">
+            <li>No progressive disclosure: everything shows at once.</li>
+            <li>It feels like Cricinfo: web first and spreadsheet first.</li>
+            <li>It doesn’t tell a story.</li>
+            <li>Little difference between a batter, a bowler and an all-rounder.</li>
+          </ul>
+          <h3 class="cx-h3">What I heard from fans</h3>
+          <div class="rx-stickies cx-three">
+            <div class="rx-sticky cx-sticky" style="--r:-2deg"><b>No golden stat</b><ul><li>Fans know there’s no single magic number, like xG in football.</li></ul></div>
+            <div class="rx-sticky cx-sticky cx-sticky--g" style="--r:1.5deg"><b>Stats that tell a story</b><ul><li>There’s an appetite for numbers that lead somewhere.</li></ul></div>
+            <div class="rx-sticky cx-sticky cx-sticky--p" style="--r:-1deg"><b>Let me tinker</b><ul><li>Compare players, conditions and match situations.</li></ul></div>
+          </div>
+          <div class="rx-problem cx-problem cx-hmw-sm">
+            <p class="rx-label">How might we</p>
+            <p class="rx-hmw">create a player stats experience that fits the player’s role, goes from summary to depth, and is <span class="hl">fun</span> to explore?</p>
+          </div>
+          <h3 class="cx-h3">The redesign</h3>
+          <p>Summary cards for each format open into the full numbers, then the page goes deeper: stats by region, form over the last 10 innings, and records like the Ashes.</p>
+          <div class="cx-screens">
+            <Image src={statsS1} alt="Player stats summary: Test, ODI and T20I cards with runs, average and strike rate" widths={[300, 600]} sizes="(max-width: 700px) 33vw, 220px" />
+            <Image src={statsS2} alt="Test card expanded to show batting, fielding and bowling numbers" widths={[300, 600]} sizes="(max-width: 700px) 33vw, 220px" />
+            <Image src={statsS3} alt="Full player page with runs by region, batting form over the last 10 innings and Ashes record" widths={[300, 600]} sizes="(max-width: 700px) 33vw, 220px" />
+          </div>
+        </section>
+
+        <section id="jersey">
+          <h2><span class="n">03</span>Jersey Wheel</h2>
+          <div class="cx-proto">
+            <div class="cx-proto-media">
+              <video class="cx-video" src={jerseyVideo} poster={jerseyPoster.src} controls muted loop playsinline preload="metadata" width="560" height="888"></video>
+            </div>
+            <div class="cx-proto-copy">
+              <p class="cx-tag">App concept · prototype</p>
+              <p>A new feature inside the Cricket Australia Live app: spin a ball-shaped wheel through 34 years of World Cup jerseys, from 1992 to 2026. Tap a jersey to inspect it, read its story, rate it and relive iconic memories.</p>
+              <p>Fans then pick their “Gold 3”, their three favourite jerseys, and share them as an Instagram story. It turns cricket history into something people want to collect and post.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="stumped">
+          <h2><span class="n">04</span>Stumped</h2>
+          <div class="cx-proto">
+            <div class="cx-proto-media">
+              <video class="cx-video" src={stumpedVideo} poster={stumpedPoster.src} controls muted loop playsinline preload="metadata" width="560" height="1160"></video>
+            </div>
+            <div class="cx-proto-copy">
+              <p class="cx-tag">App concept · interactive prototype</p>
+              <p>Three stats, three answers. Each week the Live app asks fans about cricket’s wildest stat lines, like Lara’s 400 not out or Murali’s 800 Test wickets.</p>
+              <p>Every answer reveals the story behind the number. Get all three right and you unlock that week’s jersey badge for your fan profile, then share it to your Instagram story.</p>
+              <a class="btn" href={STUMPED_URL} target="_blank" rel="noopener">Play the prototype <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="rx-end">
+          <p>Thanks for reading. I’d love to talk about where this goes next.</p>
+          <div class="cta-row">
+            <a class="btn" href="/contact">Reach out</a>
+            <a class="btn btn--light" href="/#work">See my case studies</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const bar = document.querySelector<HTMLElement>('.rx-progress span');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+      if (bar) bar.style.transform = `scaleX(${p})`;
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc, a]));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach((_, id) => { const s = document.getElementById(id!); if (s) io.observe(s); });
+  </script>
+</Base>
+
+<style is:global>
+  .cx-progress span { background: #ffcd00; }
+  .cx .rx-toc a[aria-current] { border-left-color: #00843d; }
+  .cx .rx-dot { background: #ffcd00; }
+  .cx .rx-aside { border-left-color: #00843d; }
+  .cx-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 24px 0; }
+  .cx-tool { background: #fff; border: 1px solid #e0e0d8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .cx-tool b { color: #0b4a3f; }
+  .cx-tool span { font-size: 15px; color: #5c5c5c; line-height: 1.4; }
+  .cx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 24px 0; }
+  .cx-stat { position: relative; background: #0b4a3f; color: #fff; border-radius: 14px; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .cx-stat b { font-size: clamp(28px, 3vw, 36px); line-height: 1; letter-spacing: -.03em; color: #ffcd00; font-variant-numeric: tabular-nums; }
+  .cx-stat span { font-size: 14px; line-height: 1.35; }
+  .cx-stat sup { position: absolute; top: 10px; right: 12px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .cx-problem { background: #0b4a3f; }
+  .cx-problem .rx-label { color: #ffcd00; }
+  .cx-steps::before { background: repeating-linear-gradient(#0b4a3f 0 6px, transparent 6px 12px); }
+  .cx-proto { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center; margin: 28px 0 36px; }
+  .cx-video { width: 100%; height: auto; display: block; border-radius: 28px; border: 6px solid #0a0a0a; background: #0b3d3a; box-shadow: 0 18px 36px rgba(0,0,0,.18); }
+  .cx-proto-copy .cx-tag { font-size: 12px !important; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #00843d; margin: 0 0 4px !important; }
+  .cx-proto-copy h3 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 10px; }
+  .cx-proto-copy p { font-size: 17px !important; }
+  .cx-board img { border-radius: 14px; }
+  @media (max-width: 600px) { .cx-proto { grid-template-columns: 1fr; } .cx-proto-media { max-width: 260px; margin: 0 auto; } }
+  .cx-slot { border: 2px dashed #b8b8ae; border-radius: 16px; padding: 48px 24px; text-align: center; background: repeating-linear-gradient(45deg, #fff, #fff 12px, #f6f6f1 12px, #f6f6f1 24px); }
+  .cx-slot p { margin: 0 !important; color: #5c5c5c; }
+  .cx-slot b { color: #0a0a0a; }
+  .cx-loop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0; counter-reset: s; }
+  .cx-loop-step { background: #fff; border: 1px solid #e0e0d8; border-radius: 14px; padding: 16px 18px; }
+  .cx-loop-step span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffcd00; border: 1.5px solid #0a0a0a; font-weight: 900; font-size: 14px; margin-right: 8px; }
+  .cx-loop-step b { font-size: 18px; }
+  .cx-loop-step p { font-size: 16px !important; line-height: 1.5 !important; margin: 8px 0 0 !important; }
+  .cx-sticky { background: #ffe36b; }
+  .cx-sticky--p { background: #ffb3a7; }
+  .cx-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cx-three .rx-sticky ul { list-style: none; padding: 0; }
+  .cx-h3 { font-size: 21px; letter-spacing: -.01em; margin: 32px 0 10px; }
+  .cx-list { margin: 0 0 16px; padding-left: 20px; font-size: 17px; line-height: 1.6; }
+  .cx-hmw-sm { margin: 28px 0; }
+  .cx-hmw-sm .rx-hmw { font-size: clamp(20px, 2.4vw, 26px) !important; }
+  .cx-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 20px 0; }
+  .cx-screens img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #e0e0d8; background: #fff; }
+  .cx-sticky--g { background: #a8e6b8; }
+  .cx-sources { padding-left: 18px; font-size: 15px; line-height: 1.6; }
+  .cx-sources a { color: #0b4a3f; }
+  @media (max-width: 600px) {
+    .cx-tools, .cx-loop, .cx-three { grid-template-columns: 1fr; }
+    .cx-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>

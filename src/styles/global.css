@@ -505,3 +505,71 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .callout-inline { display: inline-block; background: #fff35c; padding: 4px 10px; font-size: 15px; rotate: -1deg; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .impact--one { grid-template-columns: minmax(0, 420px); }
+
+/* Cricket Australia variant: banner + WWCC sticker (green and gold) */
+.b-wwcc { gap: 10px; padding: 8px 14px 8px 9px; background: #fff; border-radius: 10px; }
+.wwcc-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #00843d; color: #ffcd00; border: 1.5px solid var(--line); font: 900 18px/1 var(--sans); }
+.wwcc-txt { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--sans) !important; font-size: 12.5px !important; font-weight: 600; color: #3b4a40; }
+.wwcc-txt b { font-size: 15px; font-weight: 800; color: #12331f; }
+.ca-win .wbody { background: #f7f8f3; color: #0a0a0a; padding: clamp(24px, 4vw, 48px); }
+.ca { display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px; align-items: center; }
+.ca-copy { min-width: 0; }
+.ca-kicker { margin: 0 0 10px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ca-chip { font-weight: 800; background: #0b4a3f; color: #ffcd00; padding: 2px 9px; border-radius: 6px; }
+.ca-h { position: relative; margin: 0 0 16px; font-size: clamp(34px, 4.6vw, 58px); line-height: 1; font-weight: 900; letter-spacing: -.035em; }
+.ca-h .hl, .cx .hl { background: #ffcd00; padding: 0 .12em; border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ca-ball { display: inline-block; width: 34px; height: 34px; }
+.ca-ball svg { width: 100%; height: 100%; display: block; }
+.ca-h .b1 { width: 34px; height: 34px; margin-left: 8px; vertical-align: middle; }
+.ca-eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8a8a8a; }
+.ca-q { margin: 0 0 28px; font-size: 17px; color: #3f3f3f; max-width: 44ch; }
+.ca-btn { display: inline-flex; gap: 10px; align-items: center; padding: 14px 24px; border-radius: 999px; background: #0b4a3f; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .15s; }
+.ca-btn:hover { transform: translateY(-2px); }
+.ca-cards { position: relative; min-height: 470px; }
+.ca-card { position: absolute; margin: 0; width: 56%; background: #fff; border: 1.5px solid #0a0a0a; border-radius: 20px; padding: 10px 10px 14px; box-shadow: 0 14px 30px rgba(0,0,0,.12); rotate: var(--t); transition: rotate .35s, translate .35s; }
+.ca-thumb { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; padding: 14px; display: flex; }
+.ca-thumb--tools { background: #e9f3ec; flex-wrap: wrap; align-content: center; gap: 6px; }
+.ca-thumb--tools span { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #fff; border: 1.2px solid #0b4a3f; color: #0b4a3f; }
+.ca-thumb--score { background: #0b4a3f; color: #fff; flex-direction: column; justify-content: center; align-items: flex-start; }
+.ca-thumb--score b { font-size: clamp(36px, 4vw, 52px); line-height: 1; color: #ffcd00; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ca-thumb--score small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.ca-thumb--sat { background: #fff4c2; flex-direction: column; justify-content: center; gap: 6px; }
+.ca-thumb--sat i { font-style: normal; font-size: 13px; font-weight: 700; background: #fff; border-radius: 8px; padding: 5px 9px; box-shadow: 0 1px 0 rgba(0,0,0,.1); width: fit-content; }
+.ca-card figcaption { display: flex; flex-direction: column; padding: 10px 4px 0; line-height: 1.25; }
+.ca-card strong { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.ca-card span { font-size: 13px; color: #6b6b6b; }
+.ca-thumb--tools span { color: #0b4a3f; font-size: 12px; }
+.ca-card.c0 { left: 0; top: 40px; z-index: 1; }
+.ca-card.c1 { left: 22%; top: 0; z-index: 4; }
+.ca-h .nw { white-space: nowrap; }
+.ca-card.c2 { right: 0; top: 130px; z-index: 3; }
+.ca-thumb--sat { align-items: flex-end; justify-content: flex-end; }
+.ca-link:hover .c0 { translate: -10px 6px; rotate: -9deg; }
+.ca-link:hover .c2 { translate: 10px 6px; rotate: 2deg; }
+.ca-link:hover .c1 { translate: 0 -8px; }
+.ca-cards .b2 { position: absolute; z-index: 5; right: 4%; top: 12px; rotate: -14deg; width: 38px; height: 38px; }
+@media (max-width: 860px) {
+  .ca { grid-template-columns: 1fr; }
+  .ca-cards { min-height: 300px; }
+  .ca-card { width: 62%; }
+}
+.ca-thumb--img { padding: 0; background: #0b4a3f; }
+.ca-thumb--img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.ca-thumb--jersey img { object-position: center 38%; }
+/* Handwritten note pointing at Talal (Cricket Australia variant) */
+.hero-note { position: absolute; z-index: 2; right: 9%; top: 11%; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; rotate: -5deg; }
+.hero-note span { font-family: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', cursive; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; color: #fff; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.55); font-weight: 700; }
+.hero-note svg { margin: 2px 20px 0 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+@media (max-width: 760px) { .hero-note { display: none; } }
+
+.ca-thumb--stumped img { object-position: center 72%; }
+.hero-note em { font-family: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', cursive; font-style: normal; font-weight: 700; font-size: clamp(16px, 1.5vw, 21px); line-height: 1.15; color: #fff; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.8); margin: 4px 0 0 0; align-self: flex-start; }
+
+.ca-h { font-size: clamp(32px, 4.2vw, 54px); }
+.ca-thumb--stats img { object-position: center 20%; }
+.ca-card.c1 { width: 44%; left: 26%; }
+.ca-thumb--jersey { aspect-ratio: 9 / 15; background: #0b3d3a; }
+.ca-thumb--jersey img { object-fit: cover; object-position: center top; }
+.ca-cards { min-height: 560px; }
+.ca-card.c2 { top: 240px; }
+.ca-cards { min-height: 600px; }

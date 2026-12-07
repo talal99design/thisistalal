@@ -4,6 +4,9 @@ import Window from '../components/Window.astro';
 import Sticker from '../components/Sticker.astro';
 import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
+import CricketBanner from '../components/CricketBanner.astro';
+import { VARIANT } from '../variant';
+import '@fontsource/comic-neue/700.css';
 import { Image } from 'astro:assets';
 import hero from '../assets/hero-mcg.jpg';
 import trikl from '../assets/trikl-screens.png';
@@ -33,6 +36,13 @@ const studies = [
   <Window title="hello_world.jpg" class="hero">
     <div class="hero-stage">
       <Image src={hero} alt="Talal standing at the MCG in Melbourne at sunset" class="hero-img" loading="eager" fetchpriority="high" widths={[800, 1280, 1800, 2400]} sizes="(max-width: 1200px) 100vw, 1200px" quality={72} />
+      {VARIANT === 'cricket' && (
+        <div class="hero-note" aria-hidden="true">
+          <span>cricket crazy<br />&amp; tech savvy</span>
+          <svg viewBox="0 0 260 150" width="200" height="115"><path d="M222 6 C 252 84, 176 128, 18 132" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M38 116 L 16 132 L 38 147" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <em>your next Community Digital<br />Support Specialist? :)</em>
+        </div>
+      )}
       <div class="hero-copy">
         <div class="sticker tag hs-tag" data-drag style="--r:-5deg" title="Drag me">
           <span class="tag-top">HELLO<br /><small>my name is</small></span><span class="tag-name">Talal</span>
@@ -50,6 +60,12 @@ const studies = [
             <span class="pr-sub">Full working rights</span>
             <span class="pr-stamp" aria-hidden="true">✓ APPROVED</span>
           </div>
+          {VARIANT === 'cricket' && (
+            <div class="sticker b-wwcc" data-drag style="--r:-3deg" title="Drag me">
+              <span class="wwcc-ic" aria-hidden="true">✓</span>
+              <span class="wwcc-txt"><b>Working with Children Check</b>Victoria · current to Dec 2031</span>
+            </div>
+          )}
           <div class="sticker b-exp" data-drag style="--r:-7deg" title="Drag me">
             <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
           </div>
@@ -66,7 +82,7 @@ const studies = [
     </div>
   </Window>
 
-  <EqlBanner />
+  {VARIANT === 'cricket' ? <CricketBanner /> : <EqlBanner />}
 
   <h2 class="folder-label" id="work"><span class="folder" aria-hidden="true">📁</span> Case studies</h2>
 

@@ -1,0 +1,10 @@
+---
+// Only the research page for the active variant is built, so each version links to one.
+import { RESEARCH, VARIANT } from '../variant';
+import EqlResearch from '../research/EqlResearch.astro';
+import CricketResearch from '../research/CricketResearch.astro';
+export function getStaticPaths() {
+  return [{ params: { research: RESEARCH.slug } }];
+}
+---
+{VARIANT === 'cricket' ? <CricketResearch /> : <EqlResearch />}
