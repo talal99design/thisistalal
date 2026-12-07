@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import MenuBar from '../components/MenuBar.astro';
 import Analytics from '../components/Analytics.astro';
+import { VARIANT } from '../variant';
+const ogImage = VARIANT === 'cricket' ? 'https://thisistalal.vercel.app/og-cricket.jpg' : undefined;
 const { title = 'Talal Athar — Product Designer', description = 'Engineer turned product designer in Melbourne, Australia. Australian PR with full working rights.' } = Astro.props;
 ---
 <!doctype html>
@@ -13,6 +15,14 @@ const { title = 'Talal Athar — Product Designer', description = 'Engineer turn
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
+  {ogImage && <>
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+  </>}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>" />
   <Analytics />
 </head>
