@@ -5,9 +5,19 @@ import Sticker from '../components/Sticker.astro';
 import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
-import CvWindow from '../components/CvWindow.astro';
+import CvPad from '../components/CvPad.astro';
+import CaseBoard from '../components/CaseBoard.astro';
+import auCrest from '../assets/cricket/au-crest.png';
+import Sprinkle from '../components/Sprinkle.astro';
+import stBat from '../assets/cricket/stickers/st-bat.png';
+import stCa from '../assets/cricket/stickers/st-ca.png';
+import stCap from '../assets/cricket/stickers/st-cap.png';
+import stStumps from '../assets/cricket/stickers/st-stumps.png';
+
 import { VARIANT } from '../variant';
 import '@fontsource/comic-neue/700.css';
+import '@fontsource/caveat/600.css';
+import '@fontsource/caveat/700.css';
 import { Image } from 'astro:assets';
 import hero from '../assets/hero-mcg.jpg';
 import trikl from '../assets/trikl-screens.png';
@@ -40,33 +50,43 @@ const studies = [
       {VARIANT === 'cricket' && (
         <div class="hero-note" aria-hidden="true">
           <span>cricket crazy<br />&amp; tech savvy</span>
-          <svg viewBox="0 0 260 150" width="200" height="115"><path d="M222 6 C 252 84, 176 128, 18 132" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M38 116 L 16 132 L 38 147" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <em>your next Community Digital<br />Support Specialist? :)</em>
         </div>
       )}
       <div class="hero-copy">
-        <div class="sticker tag hs-tag" data-drag style="--r:-5deg" title="Drag me">
+        <div class:list={["sticker tag hs-tag", VARIANT === 'cricket' && "hs-hand"]} data-drag style="--r:-5deg" title="Drag me">
           <span class="tag-top">HELLO<br /><small>my name is</small></span><span class="tag-name">Talal</span>
         </div>
         <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
-        <div class="badges">
-          <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
+        <div class:list={["badges", VARIANT === 'cricket' && "badges--stack"]}>
+          {VARIANT === 'cricket' ? <>
+          <div class="sticker visa-label" data-drag style="--r:-4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
+            <div class="vl-top"><img src={auCrest.src} alt="" class="vl-crest" /><span class="vl-country">AUSTRALIA</span></div>
+            <dl class="vl-fields">
+              <div><dt>VISA TYPE</dt><dd>Permanent Resident (PR)</dd></div>
+              <div><dt>WORK RIGHTS</dt><dd>Full Working Rights</dd></div>
+            </dl>
+            <p class="vl-mrz" aria-hidden="true">V&lt;AUS&lt;&lt;PERMANENT&lt;RESIDENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+            <span class="pp-stamp" aria-hidden="true">APPROVED</span>
+          </div>
+            <div class="sticker mel-tag" data-drag style="--r:-8deg" title="Drag me" aria-label="Melbourne based. The coffee is ridiculously good!">
+            <p class="mt-h">MELBOURNE<br/>BASED</p>
+            <dl class="mt-fields">
+              <div><dt>NOTE</dt><dd>coffee is ridiculously good!!</dd></div>
+            </dl>
+          </div>
+          </> : <>
+            <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#e04b4b" stroke="#1d1b3a" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="#1d1b3a" stroke-width="1.2"/></svg>
             <span>Melbourne based</span>
           </div>
-          <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
+            <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
             <span class="pr-stripe" aria-hidden="true"></span>
             <span class="pr-head"><span aria-hidden="true">🇦🇺</span> Commonwealth of Australia</span>
             <strong>Permanent Resident (PR)</strong>
             <span class="pr-sub">Full working rights</span>
             <span class="pr-stamp" aria-hidden="true">✓ APPROVED</span>
           </div>
-          {VARIANT === 'cricket' && (
-            <div class="sticker b-wwcc" data-drag style="--r:-3deg" title="Drag me">
-              <span class="wwcc-ic" aria-hidden="true">✓</span>
-              <span class="wwcc-txt"><b>Working with Children Check</b>Victoria · current to Dec 2031</span>
-            </div>
-          )}
           <div class="sticker b-exp" data-drag style="--r:-7deg" title="Drag me">
             <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
           </div>
@@ -74,6 +94,7 @@ const studies = [
             <span class="ind-label">Industries</span>
             <span class="ind-chips"><i class="c1">Fintech</i><i class="c2">Commerce</i><i class="c3">SaaS</i><i class="c4">Dating</i></span>
           </div>
+          </>}
         </div>
       </div>
       <div class="cta-row hero-cta">
@@ -83,7 +104,19 @@ const studies = [
     </div>
   </Window>
 
-  {VARIANT === 'cricket' ? <><CricketBanner /><CvWindow /></> : <EqlBanner />}
+  {VARIANT === 'cricket' ? <>
+    <CaseBoard />
+    <div class="sprinkle">
+      <Sprinkle src={stBat} alt="Cricket bat sticker" w={150} cls="hide-sm" style="--r:18deg; right:-100px; top:60px" />
+      <Sprinkle src={stCa} alt="Cricket Australia logo sticker" w={120} style="--r:-8deg; right:120px; top:10px" />
+    </div>
+    <CricketBanner />
+    <div class="sprinkle">
+      <Sprinkle src={stCap} alt="Baggy green cap sticker" w={170} style="--r:-10deg; left:-110px; top:-150px" />
+      <Sprinkle src={stStumps} alt="Stumps sticker" w={100} cls="hide-sm" style="--r:8deg; right:-40px; top:-90px" />
+    </div>
+    <CvPad />
+  </> : <EqlBanner />}
 
   <h2 class="folder-label" id="work"><span class="folder" aria-hidden="true">📁</span> Case studies</h2>
 
@@ -120,6 +153,7 @@ const studies = [
     <span class="rc-label">read case study</span>
   </div>
   <script>
+
     const cur = document.querySelector<HTMLElement>('.read-cursor')!;
     const label = cur.querySelector<HTMLElement>('.rc-label')!;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;

@@ -1,0 +1,136 @@
+---
+// CV as a legal draft pad: page 1 reads top to bottom as you scroll, then flips
+// over the binding to reveal page 2. Falls back to stacked pages without motion.
+import { Image } from 'astro:assets';
+import p1 from '../assets/cv/cv-1.png';
+import p2 from '../assets/cv/cv-2.png';
+import pdf from '../assets/cv/Talal-Athar-CV.pdf?url';
+import Sprinkle from './Sprinkle.astro';
+import stZing from '../assets/cricket/stickers/st-zing.png';
+import stDuck from '../assets/cricket/stickers/st-duck.png';
+const clip = '<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M8 18V50a6 6 0 0 0 12 0V12A10 10 0 0 0 0 12v40a12 12 0 0 0 24 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+---
+<h2 class="folder-label" id="cv"><span class="folder" aria-hidden="true">📄</span> My CV</h2>
+<section class="pad-run" aria-label="Talal Athar CV">
+  <div class="pad-stage">
+    <span class="pc pc1" set:html={clip} /><span class="pc pc2" set:html={clip} /><span class="pc pc3" set:html={clip} />
+    <span class="pc pc4" set:html={clip} /><span class="pc pc5" set:html={clip} /><span class="pc pc6" set:html={clip} />
+    <div class="pen" aria-hidden="true"><i></i></div>
+    <Sprinkle src={stZing} alt="Light-up Zing stumps sticker" w={80} cls="hide-md" style="--r:-12deg; left:calc(50% - 600px); top:38%" />
+    <Sprinkle src={stDuck} alt="Batting duck sticker" w={190} cls="hide-md" style="--r:6deg; left:calc(50% - 680px); bottom:8%" />
+
+    <div class="pad">
+      <div class="pad-top" aria-hidden="true"></div>
+      <div class="pad-body">
+        <div class="pad-under u2" aria-hidden="true"></div>
+        <div class="pad-under u1" aria-hidden="true"></div>
+        <div class="sheet s2"><div class="sheet-in"><Image src={p2} alt="Talal Athar CV, page 2: experience, sports volunteering, education, certifications, interests and skills" widths={[820, 1240, 1640, 2066]} sizes="(max-width: 900px) 92vw, 820px" quality={95} /></div></div>
+        <div class="sheet s1"><div class="face"><div class="sheet-in"><Image src={p1} alt="Talal Athar CV, page 1: summary, work rights and checks, and experience" widths={[820, 1240, 1640, 2066]} sizes="(max-width: 900px) 92vw, 820px" quality={95} /></div></div><div class="sheet-back" aria-hidden="true"></div></div>
+      </div>
+    </div>
+
+    <div class="pad-meta">
+      <span class="pad-count">Page <b>1</b> of 2 · keep scrolling</span>
+      <a class="btn" href={pdf} target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pad-run { position: relative; height: calc(100vh + 1700px); margin: 0 calc(50% - 50vw);
+    /* green self-healing cutting mat */
+    background-color: #2e7b57;
+    background-image:
+      linear-gradient(rgba(255,255,255,.32) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,.32) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px),
+      linear-gradient(45deg, transparent calc(50% - .75px), rgba(255,255,255,.12) 50%, transparent calc(50% + .75px)),
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.08), transparent 60%);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 960px 960px, 100% 100%;
+    background-attachment: fixed; }
+  .pad-stage { position: sticky; top: 34px; height: calc(100vh - 34px); overflow: hidden; display: grid; place-items: center; }
+  .pad { --w: min(820px, 92vw); position: relative; width: var(--w); height: calc(100vh - 34px - 120px); display: flex; flex-direction: column; z-index: 2; }
+  .pad-top { height: 38px; background: #151515; border-radius: 4px 4px 0 0; box-shadow: 0 3px 0 rgba(0,0,0,.25); position: relative; z-index: 5; }
+  .pad-body { position: relative; flex: 1; perspective: 2200px; perspective-origin: 50% 0%; }
+  .pad-body.over { z-index: 6; }
+  .pad-under { position: absolute; inset: 0; background: repeating-linear-gradient(#b7dcae 0 27px, #8fb9a0 27px 28px), #b7dcae; border-radius: 0 0 3px 3px; }
+  .pad-under.u1 { transform: translate(3px, 4px); box-shadow: 0 10px 24px rgba(0,60,30,.18); }
+  .pad-under.u2 { transform: translate(6px, 8px); filter: brightness(.95); box-shadow: 0 18px 40px rgba(0,60,30,.22); }
+  .sheet { position: absolute; inset: 0; background: #fff; overflow: hidden; transform-origin: top center; backface-visibility: hidden; will-change: transform; border-radius: 0 0 3px 3px; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .sheet::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(rgba(0,0,0,.18), transparent); z-index: 1; }
+  .sheet-in { will-change: transform; }
+  .sheet-in img { display: block; width: 100%; height: auto; }
+  .sheet-back { position: absolute; inset: 0; background: repeating-linear-gradient(#cfe8c6 0 27px, #9cc4a8 27px 28px), #cfe8c6; transform: rotateX(180deg); backface-visibility: hidden; }
+  .s1 { z-index: 3; overflow: visible; background: none; box-shadow: none; transform-style: preserve-3d; backface-visibility: visible; }
+  .s1 .face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; border-radius: 0 0 3px 3px; }
+  .s1 .face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.35)); opacity: var(--shade, 0); pointer-events: none; }
+  .s1 .sheet-back { border-radius: 3px 3px 0 0; box-shadow: inset 0 0 40px rgba(0,0,0,.08); }
+  .s1 .sheet-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,0)); opacity: var(--shade2, 0); }
+  .s2::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.28), transparent 70%); opacity: var(--cast, 0); pointer-events: none; }
+  .s2 { z-index: 2; }
+
+  .pad-meta { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; display: flex; align-items: center; gap: 16px; z-index: 3; background: rgba(255,255,255,.75); backdrop-filter: blur(6px); padding: 8px 8px 8px 18px; border-radius: 999px; font-size: 14px; color: #1d3b2c; white-space: nowrap; }
+
+  .pc { position: absolute; width: 22px; color: #d6ddda; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); z-index: 1; }
+  .pc :global(svg) { width: 100%; height: auto; display: block; }
+  .pc1 { left: 6%; top: 10%; rotate: -40deg; } .pc2 { left: 11%; top: 6%; rotate: 15deg; } .pc3 { left: 4%; top: 30%; rotate: 60deg; }
+  .pc4 { right: 8%; top: 52%; rotate: -20deg; } .pc5 { right: 4%; top: 64%; rotate: 25deg; } .pc6 { right: 10%; top: 78%; rotate: -70deg; }
+  .pen { position: absolute; right: calc(50% - var(--padw, 410px) - 70px); top: 40%; width: 26px; height: 300px; rotate: 18deg; z-index: 3; filter: drop-shadow(4px 8px 6px rgba(0,50,25,.25)); }
+  .pen::before { content: ''; position: absolute; inset: 0 0 26px 0; background: linear-gradient(90deg, #e9eeec, #fff 45%, #dfe5e2); border-radius: 13px 13px 6px 6px; }
+  .pen::after { content: ''; position: absolute; left: 7px; right: 7px; bottom: 0; height: 30px; background: linear-gradient(90deg, #dfe5e2, #fff); clip-path: polygon(0 0, 100% 0, 55% 100%, 45% 100%); }
+  .pen i { position: absolute; left: 3px; top: 14px; width: 6px; height: 90px; background: #cfd7d3; border-radius: 3px; }
+  @media (max-width: 1100px) { .pen, .pc4, .pc5, .pc6 { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pad-run { height: auto; padding: 40px 0; }
+    .pad-stage { position: static; height: auto; overflow: visible; }
+    .pad { height: auto; perspective: none; }
+    .pad-body { display: grid; gap: 16px; }
+    .sheet { position: relative; inset: auto; }
+    .pad-under, .sheet-back { display: none; }
+    .pad-meta { position: static; translate: none; margin: 16px auto 0; width: max-content; }
+  }
+</style>
+
+<script>
+  const run = document.querySelector<HTMLElement>('.pad-run');
+  if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const s1 = run.querySelector<HTMLElement>('.s1')!;
+    const in1 = s1.querySelector<HTMLElement>('.sheet-in')!;
+    const body = run.querySelector<HTMLElement>('.pad-body')!;
+    const s2 = run.querySelector<HTMLElement>('.s2')!;
+    const in2 = run.querySelector<HTMLElement>('.s2 .sheet-in')!;
+    const count = run.querySelector<HTMLElement>('.pad-count')!;
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const ease = (t: number) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = run.getBoundingClientRect();
+      const total = run.offsetHeight - innerHeight;
+      const p = clamp(-r.top / total);
+      const view = s1.clientHeight;
+      const pan1 = Math.max(0, in1.scrollHeight - view);
+      const pan2 = Math.max(0, in2.scrollHeight - view);
+      // 0-.34 read page 1, .34-.64 page turns over the binding, .64-.96 read page 2
+      const a = .34, b = .64;
+      in1.style.transform = `translateY(${-pan1 * ease(clamp(p / a))}px)`;
+      const f = ease(clamp((p - a) / (b - a)));
+      s1.style.transform = `rotateX(${-178 * f}deg)`;
+      s1.style.setProperty('--shade', String(Math.min(1, f * 2) * .9));
+      s1.style.setProperty('--shade2', String(Math.max(0, 1 - (f - .5) * 2)));
+      s2.style.setProperty('--cast', String(Math.sin(f * Math.PI)));
+      s1.style.visibility = f >= .999 ? 'hidden' : '';
+      body.classList.toggle('over', f > .5);
+      in2.style.transform = `translateY(${-pan2 * ease(clamp((p - b) / (.96 - b)))}px)`;
+      const page = f > .5 ? 2 : 1;
+      count.innerHTML = `Page <b>${page}</b> of 2${p < .94 ? ' · keep scrolling' : ''}`;
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    window.addEventListener('load', req);
+    req();
+  }
+</script>

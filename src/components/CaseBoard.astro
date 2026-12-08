@@ -1,0 +1,229 @@
+---
+// Case file: everything drawn in marker on blue grid paper, on the green cutting mat.
+// Cards are absolutely placed (percent of the board) and draggable; the ink lines are drawn by the script below
+// from the live card positions, so they follow when a card is dragged.
+---
+<h2 class="folder-label" id="case"><span class="folder" aria-hidden="true">🕵️</span> The case file</h2>
+<section class="cb" aria-label="Case file: facts about Talal on grid paper on a cutting mat">
+  <div class="cb-table">
+  <span class="tape tp1" aria-hidden="true"></span><span class="tape tp2" aria-hidden="true"></span><span class="tape tp3" aria-hidden="true"></span><span class="tape tp4" aria-hidden="true"></span>
+  <div class="cb-board" >
+    <svg class="cb-strings" aria-hidden="true">
+      <defs><filter id="cb-rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></defs>
+      <g class="cb-ink" filter="url(#cb-rough)"></g>
+    </svg>
+
+    <figure class="cb-evo" aria-label="Talal's evolution: electronics engineer, then product designer (UX and UI), then ai-native product designer and product owner (product strategy, UX, UI and code tinkering)">
+      <svg viewBox="0 0 1000 250" role="img" aria-hidden="true">
+        <defs>
+          <filter id="evo-rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+        </defs>
+        <g filter="url(#evo-rough)" stroke-linejoin="round" stroke-linecap="round">
+          <!-- 1. engineer -->
+          <text x="115" y="36" class="evo-h">engineer</text>
+          <rect x="30" y="80" width="170" height="112" rx="10" fill="#5cd9c9" stroke="#1f8f80" stroke-width="3.5"/>
+          <text x="115" y="122" class="evo-b">electronics</text><text x="115" y="146" class="evo-b">engineer</text>
+          <text x="115" y="174" class="evo-s">bachelor's, electrical eng.</text>
+          <path d="M32 222 C 90 218, 150 224, 200 220" class="evo-ul"/>
+
+          <!-- arrow 1 -->
+          <text x="282" y="96" class="evo-a">career switch</text>
+          <text x="282" y="116" class="evo-a evo-i">evolution #1</text>
+          <path d="M228 140 L 312 138 L 310 124 L 342 146 L 312 168 L 312 154 L 230 158 Z" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+
+          <!-- 2. product designer -->
+          <text x="470" y="36" class="evo-h">product designer</text>
+          <path d="M415 84 L 467 136 L 415 188 L 363 136 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <path d="M519 84 L 571 136 L 519 188 L 467 136 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <text x="415" y="145" class="evo-d">UX</text><text x="519" y="145" class="evo-d">UI</text>
+          <path d="M366 222 C 430 218, 510 225, 570 220" class="evo-ul"/>
+
+          <!-- arrow 2 -->
+          <text x="624" y="106" class="evo-a">evolution #2</text>
+          <path d="M584 140 L 638 138 L 636 124 L 664 146 L 638 168 L 638 154 L 586 158 Z" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+
+          <!-- 3. ai-native -->
+          <text x="845" y="20" class="evo-h evo-hs">ai-native product designer</text>
+          <text x="845" y="46" class="evo-h evo-hs">+ product owner</text>
+          <path d="M732 60 L 794 122 L 732 184 L 670 122 Z" fill="#fbc3ea" stroke="#e23fb6" stroke-width="3.5"/>
+          <path d="M958 60 L 1020 122 L 958 184 L 896 122 Z" fill="#fbc3ea" stroke="#e23fb6" stroke-width="3.5"/>
+          <text x="722" y="104" class="evo-p">product</text><text x="722" y="120" class="evo-p">strategy</text>
+          <text x="968" y="104" class="evo-p">code</text><text x="968" y="120" class="evo-p">tinkering</text>
+          <path d="M793 94 L 845 146 L 793 198 L 741 146 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <path d="M897 94 L 949 146 L 897 198 L 845 146 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <text x="793" y="155" class="evo-d">UX</text><text x="897" y="155" class="evo-d">UI</text>
+          <path d="M676 222 C 790 217, 910 225, 1016 220" class="evo-ul"/>
+        </g>
+      </svg>
+    </figure>
+
+    <p class="cb-label" style="left:50%; top:38%">career evolution</p>
+
+    <div class="cb-item cb-talal" style="left:50%; top:46%; --r:-2deg" data-drag data-hub title="Drag me">
+      <svg viewBox="0 0 240 110" aria-hidden="true"><path d="M30 60 C 26 22, 200 8, 222 48 C 240 86, 70 106, 28 78 C 12 66, 30 40, 60 30" fill="none" stroke="#e23fb6" stroke-width="4" stroke-linecap="round" filter="url(#cb-rough)"/></svg>
+      <p class="cb-name">Talal</p>
+    </div>
+
+    <div class="cb-item cb-card c-teal cb-wwcc" style="left:18%; top:37%; --r:-3deg" data-drag data-node title="Drag me">
+      <p class="cc-h"><span class="cc-tick" aria-hidden="true">✓</span> working with children check</p>
+      <p class="cc-t">Victoria · current to Dec 2031</p>
+    </div>
+
+    <div class="cb-item cb-card c-orange cb-exp" style="left:82%; top:36%; --r:3deg" data-drag data-node title="Drag me">
+      <span class="cc-big">5</span>
+      <p class="cc-h">years<br/><span>in product design</span></p>
+    </div>
+
+    <div class="cb-item cb-card c-pink" style="left:18%; top:57%; --r:-2deg" data-drag data-node title="Drag me">
+      <p class="cc-h">industries</p>
+      <ul><li>fashion &amp; commerce</li><li>fintech</li><li>SaaS</li><li>dating</li></ul>
+    </div>
+
+    <div class="cb-item cb-card c-purple" style="left:82%; top:56%; --r:2deg" data-drag data-node title="Drag me">
+      <p class="cc-h">platforms</p>
+      <ul><li>B2B: SaaS &amp; enterprise</li><li>B2C: Android &amp; iOS</li></ul>
+    </div>
+
+    <div class="cb-item cb-card c-yellow cb-facts" style="left:50%; top:66%; --r:-1deg" data-drag data-node title="Drag me">
+      <p class="cc-h">fun facts</p>
+      <ul>
+        <li>tried to make a dating app</li>
+        <li>has a YouTube channel on design thinking (@xyTalal)</li>
+        <li>tried to be a sports journalist</li>
+        <li>has run 2 marathons: Dubai 2023 &amp; Sevilla 2024</li>
+        <li>plays hockey</li>
+      </ul>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<style>
+  .cb { margin: 0 0 28px; }
+  .cb-table { position: relative; padding: 44px 50px; border-radius: 10px; box-shadow: inset 0 0 40px rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.22);
+    /* green self-healing cutting mat, same as the CV */
+    background-color: #2e7b57;
+    background-image:
+      linear-gradient(rgba(255,255,255,.32) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,.32) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px),
+      linear-gradient(45deg, transparent calc(50% - .75px), rgba(255,255,255,.12) 50%, transparent calc(50% + .75px)),
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.08), transparent 60%);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 960px 960px, 100% 100%; }
+  /* blue grid paper */
+  .cb-board { position: relative; height: 960px; rotate: -.6deg; box-shadow: 0 10px 22px rgba(0,0,0,.4);
+    background-color: #fdfdfb;
+    background-image:
+      linear-gradient(rgba(40,140,220,.55) 1.2px, transparent 1.2px),
+      linear-gradient(90deg, rgba(40,140,220,.55) 1.2px, transparent 1.2px),
+      linear-gradient(rgba(70,160,230,.28) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(70,160,230,.28) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    background-position: 14px 14px; }
+  .tape { position: absolute; translate: none; top: auto; left: auto; border: 0; z-index: 5; width: 110px; height: 30px; background: rgba(236,226,190,.82); box-shadow: 0 1px 3px rgba(0,0,0,.2); pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)); }
+  .tape.tp1 { left: -4px; top: 26px; rotate: -38deg; } .tape.tp2 { right: -4px; top: 26px; rotate: 38deg; }
+  .tape.tp3 { left: -4px; bottom: 26px; rotate: 38deg; } .tape.tp4 { right: -4px; bottom: 26px; rotate: -38deg; }
+  .cb-evo { position: absolute; left: 4%; right: 4%; top: 2.5%; margin: 0; z-index: 3; }
+  .cb-evo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .evo-kicker { margin: 0 0 4px; font: 700 24px/1 "Caveat", cursive; color: #b3262c; rotate: -2deg; width: max-content; border-bottom: 2px solid currentColor; }
+  .cb-evo text { text-anchor: middle; fill: #1b1b1b; }
+  .evo-h { font: 700 30px "Caveat", "Comic Neue", cursive; }
+  .evo-hs { font-size: 25px; }
+  .evo-b { font: 700 25px "Caveat", "Comic Neue", cursive; fill: #10332e !important; }
+  .evo-s { font: 600 17px "Caveat", "Comic Neue", cursive; fill: #10332e !important; }
+  .evo-a { font: 600 19px "Caveat", "Comic Neue", cursive; }
+  .evo-i { font-style: italic; }
+  .evo-d { font: 700 28px "Caveat", "Comic Neue", cursive; fill: #fff !important; }
+  .evo-p { font: 700 17px "Caveat", "Comic Neue", cursive; fill: #6b1250 !important; }
+  .evo-ul { fill: none; stroke: #8a8a8a; stroke-width: 5; }
+
+  .cb-strings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+  .cb-strings :global(path) { fill: none; stroke: #1b1b1b; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .cb-item { position: absolute; translate: -50% 0; rotate: var(--r, 0deg); z-index: 3; cursor: grab; touch-action: none; user-select: none; margin: 0; }
+  .cb-item:global(.dragging) { cursor: grabbing; z-index: 50; }
+
+  /* one card language: marker outline + flat tint from the evolution palette, handwriting inside */
+  .cb-card { width: max-content; max-width: 300px; isolation: isolate; padding: 14px 18px 14px; color: #1b1b1b; font: 600 21px/1.2 "Caveat", "Comic Neue", cursive; }
+  .cb-card::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 3.5px solid #1b1b1b; border-radius: 12px; background: var(--tint); filter: url(#cb-rough); }
+  .cb-card p, .cb-card ul { margin: 0; }
+  .cb-card ul { padding: 0 0 0 18px; margin-top: 4px; }
+  .cb-card li { line-height: 1.25; }
+  .cc-h { font: 700 26px/1.05 "Caveat", "Comic Neue", cursive; }
+  .cc-t { margin-top: 2px !important; }
+  .c-teal { --tint: #a8ece2; } .c-orange { --tint: #ffc2ab; } .c-pink { --tint: #fbd3ef; } .c-purple { --tint: #ddcfff; } .c-yellow { --tint: #fff0a8; }
+  .cc-tick { display: inline-grid; translate: 0 -2px; place-items: center; width: 26px; height: 26px; margin-right: 2px; border: 3px solid #1b1b1b; border-radius: 50%; background: #5cd9c9; font: 800 15px/1 "Helvetica Neue", Arial, sans-serif; vertical-align: 2px; }
+  .cb-exp { display: flex; align-items: center; gap: 10px; padding: 8px 20px 10px 16px; }
+  .cc-big { font: 700 72px/.8 "Caveat", "Comic Neue", cursive; color: #e5532f; }
+  .cb-exp .cc-h span { font-size: 21px; font-weight: 600; }
+  .cb-facts { width: 360px; max-width: 360px; }
+  .cb-wwcc { max-width: 340px; }
+
+  .cb-talal { width: 240px; height: 110px; display: grid; place-items: center; }
+  .cb-talal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .cb-name { position: relative; margin: 0; font: 700 68px/1 "Caveat", "Comic Neue", cursive; color: #1b1b1b; }
+  .cb-label { position: absolute; z-index: 4; translate: 10px -50%; rotate: -4deg; margin: 0; font: 700 24px/1 "Caveat", "Comic Neue", cursive; color: #1b1b1b; white-space: nowrap; background: linear-gradient(transparent 55%, rgba(255,226,90,.85) 55% 92%, transparent 92%); padding: 0 4px; }
+
+  @media (max-width: 760px) {
+    .cb-table { padding: 22px 12px; }
+    .tape { width: 70px; height: 22px; }
+    .tape.tp1, .tape.tp3 { left: -14px; } .tape.tp2, .tape.tp4 { right: -14px; }
+    .cb-board { height: auto; padding: 30px 14px; display: grid; gap: 30px; justify-items: center; }
+    .cb-item { position: relative; left: auto !important; top: auto !important; translate: none; }
+    .cb-strings { display: none; }
+    .cb-label { position: relative; left: auto !important; top: auto !important; translate: none; order: -1; }
+    .cb-evo { position: relative; left: auto; right: auto; top: auto; width: 100%; overflow-x: auto; }
+    .cb-evo svg { width: 640px; max-width: none; }
+    .cb-facts { width: auto; max-width: 100%; }
+    .cb-label { display: none; }
+  }
+</style>
+
+<script>
+  // Ink lines from Talal to every card, plus the arrow up to the career evolution drawing.
+  const board = document.querySelector<HTMLElement>('.cb-board');
+  const ink = board?.querySelector<SVGGElement>('.cb-ink');
+  if (board && ink) {
+    const hub = board.querySelector<HTMLElement>('[data-hub]')!;
+    const evo = board.querySelector<HTMLElement>('.cb-evo svg')!;
+    const nodes = [...board.querySelectorAll<HTMLElement>('[data-node]')];
+    // point where the segment from a rect's centre towards (tx, ty) leaves the rect, plus a gap
+    const exit = (r: DOMRect, B: DOMRect, tx: number, ty: number, gap = 10) => {
+      const cx = r.left - B.left + r.width / 2, cy = r.top - B.top + r.height / 2;
+      const dx = tx - cx, dy = ty - cy;
+      const t = Math.min(Math.abs((r.width / 2) / (dx || 1e-6)), Math.abs((r.height / 2) / (dy || 1e-6)));
+      const len = Math.hypot(dx, dy) || 1;
+      return [cx + dx * t + (dx / len) * gap, cy + dy * t + (dy / len) * gap];
+    };
+    const head = (x: number, y: number, fx: number, fy: number) => {
+      const a = Math.atan2(y - fy, x - fx), L = 14;
+      const p = (d: number) => `${x - L * Math.cos(a + d)} ${y - L * Math.sin(a + d)}`;
+      return `M${p(0.45)} L${x} ${y} L${p(-0.45)}`;
+    };
+    const draw = () => {
+      if (getComputedStyle(ink.ownerSVGElement!).display === 'none') return;
+      const B = board.getBoundingClientRect(), H = hub.getBoundingClientRect();
+      const hc = [H.left - B.left + H.width / 2, H.top - B.top + H.height / 2];
+      let d = '';
+      for (const n of nodes) {
+        const R = n.getBoundingClientRect();
+        const tc = [R.left - B.left + R.width / 2, R.top - B.top + R.height / 2];
+        const [x1, y1] = exit(H, B, tc[0], tc[1], 4), [x2, y2] = exit(R, B, hc[0], hc[1], 8);
+        d += `M${x1} ${y1} L${x2} ${y2} ` + head(x2, y2, x1, y1) + ' ';
+      }
+      const E = evo.getBoundingClientRect();
+      const ex = hc[0], ey = E.bottom - B.top + 14;
+      const [sx, sy] = exit(H, B, ex, ey, 4);
+      d += `M${sx} ${sy} L${ex} ${ey} ` + head(ex, ey, sx, sy);
+      ink.innerHTML = `<path d="${d}"/>`;
+    };
+    draw();
+    document.fonts?.ready.then(draw);
+    addEventListener('resize', draw);
+    addEventListener('pointermove', (e) => { if (e.buttons) draw(); });
+    addEventListener('pointerup', () => setTimeout(draw, 0));
+  }
+</script>
