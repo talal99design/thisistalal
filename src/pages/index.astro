@@ -6,7 +6,7 @@ import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
 import CvPad from '../components/CvPad.astro';
-import prPassport from '../assets/cricket/pr-passport.jpg';
+import auCrest from '../assets/cricket/au-crest.png';
 import Sprinkle from '../components/Sprinkle.astro';
 import stBat from '../assets/cricket/stickers/st-bat.png';
 import stCa from '../assets/cricket/stickers/st-ca.png';
@@ -74,9 +74,13 @@ const studies = [
           </div>
           )}
           {VARIANT === 'cricket' ? (
-          <div class="sticker pr-pass" data-drag style={`--r:4deg; background-image:url(${prPassport.src})`} title="Drag me" aria-label="Australian Permanent Resident (PR), full working rights, approved">
-            <strong>Permanent Resident (PR)</strong>
-            <span class="pp-sub">Full working rights</span>
+          <div class="sticker visa-label" data-drag style="--r:4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
+            <div class="vl-top"><img src={auCrest.src} alt="" class="vl-crest" /><span class="vl-country">AUSTRALIA</span></div>
+            <dl class="vl-fields">
+              <div><dt>VISA TYPE</dt><dd>Permanent Resident (PR)</dd></div>
+              <div><dt>WORK RIGHTS</dt><dd>Full working rights</dd></div>
+            </dl>
+            <p class="vl-mrz" aria-hidden="true">V&lt;AUS&lt;&lt;PERMANENT&lt;RESIDENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
             <span class="pp-stamp" aria-hidden="true">APPROVED</span>
           </div>
           ) : (

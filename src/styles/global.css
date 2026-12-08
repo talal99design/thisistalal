@@ -593,8 +593,19 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .mel-label dt { font: 700 7.5px "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; color: #333; width: 42px; flex: none; }
 .mel-label dd { margin: 0; font: 600 18px/1.1 "Caveat", "Comic Neue", cursive; color: #1d2b4a; }
 
-/* PR sticker on an Australian passport-cover texture (cricket) */
-.sticker.pr-pass { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; width: 180px; aspect-ratio: 480 / 640; padding: 0 10px 22px; border: 3px solid #fff; border-radius: 10px; background-color: #1a2a5e; background-position: center top; background-size: cover; box-shadow: 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25); color: #d9b45a; text-align: center; position: relative; overflow: visible; }
-.pr-pass strong { font: 700 13px/1.15 "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; color: #e3bf62; text-shadow: 0 1px 0 rgba(0,0,0,.45), 0 0 1px #f6dc8f; white-space: nowrap; }
-.pr-pass .pp-sub { font: 500 11px/1.2 "Helvetica Neue", Arial, sans-serif; color: #d9b45a; text-shadow: 0 1px 0 rgba(0,0,0,.45); }
-.pr-pass .pp-stamp { position: absolute; right: -18px; bottom: 96px; rotate: -16deg; padding: 3px 8px; border: 2.5px solid #2f9a4d; border-radius: 6px; color: #2f9a4d; background: rgba(255,255,255,.88); font: 900 13px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.9), inset 0 0 0 3px #2f9a4d; mix-blend-mode: normal; }
+/* PR sticker as an Australian visa label (cricket) */
+.sticker.visa-label { display: block; position: relative; width: 250px; padding: 12px 14px 10px; border: 3px solid #fff; border-radius: 10px; color: #1f2a44; text-align: left; overflow: visible;
+  background:
+    repeating-radial-gradient(circle at 18% 30%, rgba(46,140,96,.09) 0 1px, transparent 1px 6px),
+    repeating-radial-gradient(circle at 85% 75%, rgba(196,140,40,.10) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(115deg, rgba(220,120,150,.06) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, #f4f7ee, #eef3e6 45%, #f6efe2);
+  box-shadow: 0 8px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.08); }
+.visa-label .vl-top { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(140,104,30,.45); padding-bottom: 7px; }
+.visa-label .vl-crest { width: 58px; height: auto; display: block; }
+.visa-label .vl-country { font: 800 19px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .14em; color: #8c681e; }
+.visa-label .vl-fields { margin: 7px 0 0; display: grid; gap: 5px; }
+.visa-label dt { font: 700 7.5px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; color: #6b7280; }
+.visa-label dd { margin: 2px 0 0; font: 800 14px/1.1 "Helvetica Neue", Arial, sans-serif; color: #12331f; white-space: nowrap; }
+.visa-label .vl-mrz { margin: 8px 0 0; font: 600 9px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: rgba(31,42,68,.55); white-space: nowrap; overflow: hidden; }
+.visa-label .pp-stamp { position: absolute; right: -14px; bottom: 6px; rotate: -12deg; padding: 3px 8px; border-radius: 6px; color: #2f9a4d; background: rgba(255,255,255,.85); font: 900 13px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.9), inset 0 0 0 3px #2f9a4d; }
