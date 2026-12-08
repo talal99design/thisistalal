@@ -41,7 +41,7 @@ const studies = [
   <div class="stickers hide-sm" aria-hidden="true">
     {VARIANT !== 'cricket' && <Sticker x="calc(50% + 440px)" y="1455px" rotate={6}>🏔️<span>K2 soon…</span></Sticker>}
     {VARIANT !== 'cricket' && <Sticker x="calc(50% + 360px)" y="768px" rotate={-4}>✏️<span>IA nerd</span></Sticker>}
-    <Sticker x="calc(50% - 660px)" y="1900px" rotate={-8}>🏃‍♂️<span>marathoner</span></Sticker>
+    {VARIANT !== 'cricket' && <Sticker x="calc(50% - 660px)" y="1900px" rotate={-8}>🏃‍♂️<span>marathoner</span></Sticker>}
   </div>
 
   <Window title="hello_world.jpg" class="hero">
