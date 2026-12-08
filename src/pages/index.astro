@@ -60,10 +60,14 @@ const studies = [
         <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
         <div class="badges">
           {VARIANT === 'cricket' ? (
-          <div class="sticker mel-label" data-drag style="--r:-6deg" title="Drag me" aria-label="Lives in Melbourne, Victoria, Australia">
-            <p class="ml-h">LIVES IN<br/>MELBOURNE</p>
-            <p class="ml-fine ml-cap">THIS DESIGNER IS GUILTY OF GETTING INFECTED BY MELBOURNE’S COFFEE, AND NOW CALLS HIMSELF A MELBURNIAN.</p>
-            
+          <div class="sticker visa-label" data-drag style="--r:4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
+            <div class="vl-top"><img src={auCrest.src} alt="" class="vl-crest" /><span class="vl-country">AUSTRALIA</span></div>
+            <dl class="vl-fields">
+              <div><dt>VISA TYPE</dt><dd>Permanent Resident (PR)</dd></div>
+              <div><dt>WORK RIGHTS</dt><dd>Full Working Rights</dd></div>
+            </dl>
+            <p class="vl-mrz" aria-hidden="true">V&lt;AUS&lt;&lt;PERMANENT&lt;RESIDENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+            <span class="pp-stamp" aria-hidden="true">APPROVED</span>
           </div>
           ) : (
             <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
@@ -72,14 +76,10 @@ const studies = [
           </div>
           )}
           {VARIANT === 'cricket' ? (
-          <div class="sticker visa-label" data-drag style="--r:4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
-            <div class="vl-top"><img src={auCrest.src} alt="" class="vl-crest" /><span class="vl-country">AUSTRALIA</span></div>
-            <dl class="vl-fields">
-              <div><dt>VISA TYPE</dt><dd>Permanent Resident (PR)</dd></div>
-              <div><dt>WORK RIGHTS</dt><dd>Full working rights</dd></div>
-            </dl>
-            <p class="vl-mrz" aria-hidden="true">V&lt;AUS&lt;&lt;PERMANENT&lt;RESIDENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
-            <span class="pp-stamp" aria-hidden="true">APPROVED</span>
+          <div class="sticker mel-label" data-drag style="--r:-6deg" title="Drag me" aria-label="Lives in Melbourne, Victoria, Australia">
+            <p class="ml-h">LIVES IN<br/>MELBOURNE</p>
+            <p class="ml-cap">The coffee is ridiculously good!!</p>
+            
           </div>
           ) : (
             <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
