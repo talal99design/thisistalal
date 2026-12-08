@@ -14,6 +14,7 @@ import stStumps from '../assets/cricket/stickers/st-stumps.png';
 
 import { VARIANT } from '../variant';
 import '@fontsource/comic-neue/700.css';
+import '@fontsource/caveat/600.css';
 import { Image } from 'astro:assets';
 import hero from '../assets/hero-mcg.jpg';
 import trikl from '../assets/trikl-screens.png';
@@ -56,10 +57,22 @@ const studies = [
         </div>
         <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
         <div class="badges">
-          <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
+          {VARIANT === 'cricket' ? (
+          <div class="sticker mel-label" data-drag style="--r:-6deg" title="Drag me" aria-label="Lives in Melbourne, Victoria, Australia">
+            <p class="ml-h">LIVES IN<br/>MELBOURNE</p>
+            <p class="ml-fine">THIS DESIGNER IS AN AUTHENTIC MELBOURNIAN, WORKING FROM MELBOURNE, VICTORIA, AUSTRALIA.</p>
+            <dl class="ml-fields">
+              <div><dt>STATUS</dt><dd>Permanent Resident</dd></div>
+              <div><dt>RIGHTS</dt><dd>Full working rights</dd></div>
+              <div><dt>ROLE</dt><dd>Product designer</dd></div>
+            </dl>
+          </div>
+          ) : (
+            <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#e04b4b" stroke="#1d1b3a" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="#1d1b3a" stroke-width="1.2"/></svg>
             <span>Melbourne based</span>
           </div>
+          )}
           <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
             <span class="pr-stripe" aria-hidden="true"></span>
             <span class="pr-head"><span aria-hidden="true">🇦🇺</span> Commonwealth of Australia</span>

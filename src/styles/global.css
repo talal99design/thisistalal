@@ -581,3 +581,14 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .cv-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-top: 1.5px solid var(--line); background: #fff; font-size: 14px; color: var(--muted); }
 
 .sprinkle { position: relative; height: 0; z-index: 8; }
+
+/* "Lives in Melbourne" woven label sticker (cricket) */
+.sticker.mel-label { display: block; width: 210px; padding: 16px 16px 12px; background: #fbfbf8; color: #1b1b1b; border-radius: 12px; border: 0; outline: 2px dashed rgba(0,0,0,.18); outline-offset: -7px; box-shadow: 0 1px 0 #e4e4dc, 0 8px 18px rgba(0,0,0,.28); background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.02) 0 1px, transparent 1px 3px); text-align: left; }
+.mel-label p { margin: 0; }
+.mel-label .ml-h { font: 900 22px/0.95 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; }
+.mel-label .ml-fine { font: 600 7.5px/1.35 "Helvetica Neue", Arial, sans-serif; letter-spacing: .02em; margin-top: 7px; color: #2a2a2a; }
+.mel-label .ml-months i { font-style: normal; border: 1.3px solid #333; border-radius: 50%; padding: 0 2px; }
+.mel-label .ml-fields { margin: 6px 0 0; display: grid; gap: 2px; }
+.mel-label .ml-fields div { display: flex; align-items: baseline; gap: 6px; border-bottom: 1px dotted #888; }
+.mel-label dt { font: 700 7.5px "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; color: #333; width: 42px; flex: none; }
+.mel-label dd { margin: 0; font: 600 18px/1.1 "Caveat", "Comic Neue", cursive; color: #1d2b4a; }
