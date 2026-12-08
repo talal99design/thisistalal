@@ -207,7 +207,8 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Case study hover cursor (heyclicky-style glass pill) */
 .study-link { cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { .study-link, .study-link * { cursor: none; } }
+@media (hover: hover) and (pointer: fine) { .study-link:not([data-nocursor]), .study-link:not([data-nocursor]) * { cursor: none; } }
+.study-link[data-nocursor] { cursor: pointer; }
 .read-cursor {
   position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
   display: flex; align-items: center; gap: 8px; padding: 12px 22px 12px 18px; margin: -26px 0 0 -90px;
