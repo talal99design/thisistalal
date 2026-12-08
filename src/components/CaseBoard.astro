@@ -2,17 +2,17 @@
 // Case file: facts about Talal on grid paper on the green cutting mat, pinned and strung together.
 // Items are absolutely placed (percent of the board) and stay draggable.
 const pins = {
-  center: [50, 58.0],
-  wwcc: [19, 45.9],
-  exp: [80, 45.3],
-  ind: [76, 76.5],
-  map: [20, 73.3],
-  note1: [40, 40.2],
-  note2: [92, 61.8],
-  note3: [54, 82.2],
+  center: [50, 47.5],
+  wwcc: [18, 38],
+  exp: [82, 37],
+  ind: [19, 55.5],
+  plat: [81, 54],
+  map: [17, 75],
+  facts: [53, 71],
+  note3: [85, 78],
 };
 const strings: [keyof typeof pins, keyof typeof pins][] = [
-  ['center', 'wwcc'], ['center', 'exp'], ['center', 'ind'], ['center', 'map'], ['center', 'note3'], ['wwcc', 'note1'], ['exp', 'note2'], ['map', 'note3'],
+  ['center', 'wwcc'], ['center', 'exp'], ['center', 'ind'], ['center', 'plat'], ['center', 'facts'], ['ind', 'map'], ['exp', 'plat'], ['facts', 'note3'],
 ];
 ---
 <h2 class="folder-label" id="case"><span class="folder" aria-hidden="true">🕵️</span> The case file</h2>
@@ -69,14 +69,14 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </svg>
     </figure>
 
-    <div class="cb-item cb-case" style="left:50%; top:58.0%; --r:-2deg" data-drag title="Drag me">
+    <div class="cb-item cb-case" style="left:50%; top:47.5%; --r:-2deg" data-drag title="Drag me">
       <i class="pin p-red" />
       <p class="cb-stamp">Case #3000</p>
       <p class="cb-title">Who is Talal?</p>
       <p class="cb-hand">Product designer · Melbourne<br />last seen: at the MCG</p>
     </div>
 
-    <div class="cb-item" style="left:19%; top:45.9%; --r:-4deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:18%; top:38%; --r:-4deg" data-drag title="Drag me">
       <i class="pin p-blue" />
       <div class="sticker b-wwcc">
         <span class="wwcc-ic" aria-hidden="true">✓</span>
@@ -84,22 +84,42 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </div>
     </div>
 
-    <div class="cb-item" style="left:80%; top:45.3%; --r:6deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:82%; top:37%; --r:6deg" data-drag title="Drag me">
       <i class="pin p-yellow" />
       <div class="sticker b-exp">
-        <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
+        <span class="exp-num">5</span><span class="exp-txt"><b>years</b>in product design</span>
       </div>
     </div>
 
-    <div class="cb-item" style="left:76%; top:76.5%; --r:-3deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:19%; top:55.5%; --r:-3deg" data-drag title="Drag me">
       <i class="pin p-green" />
       <div class="sticker b-ind">
         <span class="ind-label">Industries</span>
-        <span class="ind-chips"><i class="c1">Fintech</i><i class="c2">Commerce</i><i class="c3">SaaS</i><i class="c4">Dating</i></span>
+        <span class="ind-chips"><i class="c2">Fashion &amp; commerce</i><i class="c1">Fintech</i><i class="c3">SaaS</i><i class="c4">Dating</i></span>
       </div>
     </div>
 
-    <div class="cb-item cb-map" style="left:20%; top:73.3%; --r:3deg" data-drag title="Drag me" aria-label="Map of Melbourne CBD with the MCG marked">
+    <div class="cb-item" style="left:81%; top:54%; --r:2deg" data-drag title="Drag me">
+      <i class="pin p-red" />
+      <div class="sticker b-ind cb-plat">
+        <span class="ind-label">Platforms</span>
+        <span class="ind-chips"><i class="c3">B2B · SaaS &amp; enterprise</i><i class="c1">B2C · Android &amp; iOS</i></span>
+      </div>
+    </div>
+
+    <div class="cb-item cb-facts" style="left:53%; top:71%; --r:-1.5deg" data-drag title="Drag me">
+      <i class="pin p-blue" />
+      <p class="cf-h">fun facts <span>(verified)</span></p>
+      <ul>
+        <li>tried to make a dating app</li>
+        <li>has a YouTube channel on design thinking (@xyTalal)</li>
+        <li>tried to be a sports journalist</li>
+        <li>has run 2 marathons: Dubai 2023 &amp; Sevilla 2024</li>
+        <li>plays hockey</li>
+      </ul>
+    </div>
+
+    <div class="cb-item cb-map" style="left:17%; top:75%; --r:3deg" data-drag title="Drag me" aria-label="Map of Melbourne CBD with the MCG marked">
       <i class="pin p-red" />
       <svg viewBox="0 0 240 160" aria-hidden="true">
         <rect width="240" height="160" fill="#f3f1ea" />
@@ -114,9 +134,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </svg>
     </div>
 
-    <p class="cb-item cb-note n-yellow" style="left:40%; top:40.2%; --r:5deg" data-drag title="Drag me"><i class="pin p-red" />cleared ✓</p>
-    <p class="cb-item cb-note n-green" style="left:92%; top:61.8%; --r:-6deg" data-drag title="Drag me"><i class="pin p-blue" />why five?</p>
-    <p class="cb-item cb-note n-pink" style="left:54%; top:82.2%; --r:3deg" data-drag title="Drag me"><i class="pin p-yellow" />cricket-obsessed?<br />confirmed.</p>
+    <p class="cb-item cb-note n-pink" style="left:85%; top:78%; --r:4deg" data-drag title="Drag me"><i class="pin p-yellow" />cricket-obsessed?<br />confirmed.</p>
   </div>
   </div>
 </section>
@@ -135,7 +153,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.08), transparent 60%);
     background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 960px 960px, 100% 100%; }
   /* blue grid paper */
-  .cb-board { position: relative; height: 880px; rotate: -.6deg; box-shadow: 0 10px 22px rgba(0,0,0,.4);
+  .cb-board { position: relative; height: 980px; rotate: -.6deg; box-shadow: 0 10px 22px rgba(0,0,0,.4);
     background-color: #fdfdfb;
     background-image:
       linear-gradient(rgba(40,140,220,.55) 1.2px, transparent 1.2px),
@@ -177,6 +195,15 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
   .cb-title { font: 800 26px/1.1 Georgia, serif; color: #1b1b1b; margin-top: 10px !important; }
   .cb-hand { font: 600 19px/1.15 "Caveat", "Comic Neue", cursive; color: #1d2b4a; margin-top: 8px !important; }
 
+  .cb-facts { width: 340px; padding: 16px 20px 14px 46px; background: #fffef6; box-shadow: 4px 8px 14px rgba(0,0,0,.3);
+    background-image: linear-gradient(90deg, transparent 34px, rgba(220,60,60,.45) 34px 36px, transparent 36px), repeating-linear-gradient(transparent 0 27px, rgba(60,110,190,.22) 27px 28px); background-position: 0 0, 0 10px; }
+  .cb-facts .cf-h { margin: 0 0 4px; font: 700 26px/1 "Caveat", cursive; color: #b3262c; }
+  .cb-facts .cf-h span { font-size: 18px; color: #1d2b4a; }
+  .cb-facts ul { margin: 0; padding: 0 0 0 16px; font: 600 20px/28px "Caveat", "Comic Neue", cursive; color: #1d2b4a; }
+  .cb-plat .ind-chips { flex-direction: column; align-items: flex-start; }
+  .cb-plat .ind-chips i { white-space: nowrap; }
+  .cb-item :global(.b-ind) { max-width: 290px; }
+
   .cb-map { width: 250px; padding: 8px; background: #fff; box-shadow: 4px 8px 14px rgba(0,0,0,.35); }
   .cb-map svg { display: block; width: 100%; height: auto; }
 
@@ -192,5 +219,6 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
     .cb-strings { display: none; }
     .cb-evo { position: relative; left: auto; right: auto; top: auto; width: 100%; overflow-x: auto; }
     .cb-evo svg { width: 640px; max-width: none; }
+    .cb-facts { width: auto; max-width: 100%; }
   }
 </style>
