@@ -612,3 +612,4 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .mel-label .ml-cap { font-size: 10px; line-height: 1.35; margin-top: 9px; }
 .visa-label .vl-crest { width: 76px; }
 .visa-label dd { font: 600 21px/1.05 "Caveat", "Comic Neue", cursive; color: #1d2b4a; }
+.hs-tag.hs-hand .tag-name { font: 700 40px/1 "Caveat", "Comic Neue", cursive; padding: 2px 0 6px; color: #1d2b4a; }

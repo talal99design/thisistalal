@@ -16,6 +16,7 @@ import stStumps from '../assets/cricket/stickers/st-stumps.png';
 import { VARIANT } from '../variant';
 import '@fontsource/comic-neue/700.css';
 import '@fontsource/caveat/600.css';
+import '@fontsource/caveat/700.css';
 import { Image } from 'astro:assets';
 import hero from '../assets/hero-mcg.jpg';
 import trikl from '../assets/trikl-screens.png';
@@ -53,7 +54,7 @@ const studies = [
         </div>
       )}
       <div class="hero-copy">
-        <div class="sticker tag hs-tag" data-drag style="--r:-5deg" title="Drag me">
+        <div class:list={["sticker tag hs-tag", VARIANT === 'cricket' && "hs-hand"]} data-drag style="--r:-5deg" title="Drag me">
           <span class="tag-top">HELLO<br /><small>my name is</small></span><span class="tag-name">Talal</span>
         </div>
         <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
