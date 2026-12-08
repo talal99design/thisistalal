@@ -620,3 +620,5 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .mel-label .ml-h { font-weight: 400; letter-spacing: 0; }
 .mel-label .ml-cap { font: 600 14px/1.3 "Helvetica Neue", Arial, sans-serif; font-variant: small-caps; letter-spacing: .04em; text-transform: none; color: #2a2a2a; margin-top: 10px; }
 .visa-label .pp-stamp { right: -24px; bottom: -8px; }
+
+.badges.badges--stack { flex-direction: column; align-items: flex-start; }

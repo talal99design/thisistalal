@@ -1,0 +1,108 @@
+---
+// Detective corkboard: the facts about Talal, pinned and strung together.
+// Items are absolutely placed (percent of the board) and stay draggable.
+const pins = {
+  center: [50, 34],
+  wwcc: [19, 15],
+  exp: [80, 14],
+  ind: [76, 63],
+  map: [20, 58],
+  note1: [40, 6],
+  note2: [92, 40],
+  note3: [54, 72],
+};
+const strings: [keyof typeof pins, keyof typeof pins][] = [
+  ['center', 'wwcc'], ['center', 'exp'], ['center', 'ind'], ['center', 'map'], ['center', 'note3'], ['wwcc', 'note1'], ['exp', 'note2'], ['map', 'note3'],
+];
+const cork = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .18  0 0 0 0 .06  0 0 0 1.1 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>";
+---
+<h2 class="folder-label" id="case"><span class="folder" aria-hidden="true">🕵️</span> The case file</h2>
+<section class="cb" aria-label="Case file: facts about Talal pinned to a corkboard">
+  <div class="cb-board" style={`--cork:url("${cork}")`}>
+    <svg class="cb-strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {strings.map(([a, b]) => <line x1={pins[a][0]} y1={pins[a][1]} x2={pins[b][0]} y2={pins[b][1]} />)}
+    </svg>
+
+    <div class="cb-item cb-case" style="left:50%; top:34%; --r:-2deg" data-drag title="Drag me">
+      <i class="pin p-red" />
+      <p class="cb-stamp">Case #3000</p>
+      <p class="cb-title">Who is Talal?</p>
+      <p class="cb-hand">Product designer · Melbourne<br />last seen: at the MCG</p>
+    </div>
+
+    <div class="cb-item" style="left:19%; top:15%; --r:-4deg" data-drag title="Drag me">
+      <i class="pin p-blue" />
+      <div class="sticker b-wwcc">
+        <span class="wwcc-ic" aria-hidden="true">✓</span>
+        <span class="wwcc-txt"><b>Working with Children Check</b>Victoria · current to Dec 2031</span>
+      </div>
+    </div>
+
+    <div class="cb-item" style="left:80%; top:14%; --r:6deg" data-drag title="Drag me">
+      <i class="pin p-yellow" />
+      <div class="sticker b-exp">
+        <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
+      </div>
+    </div>
+
+    <div class="cb-item" style="left:76%; top:63%; --r:-3deg" data-drag title="Drag me">
+      <i class="pin p-green" />
+      <div class="sticker b-ind">
+        <span class="ind-label">Industries</span>
+        <span class="ind-chips"><i class="c1">Fintech</i><i class="c2">Commerce</i><i class="c3">SaaS</i><i class="c4">Dating</i></span>
+      </div>
+    </div>
+
+    <div class="cb-item cb-map" style="left:20%; top:58%; --r:3deg" data-drag title="Drag me" aria-label="Map of Melbourne CBD with the MCG marked">
+      <i class="pin p-red" />
+      <svg viewBox="0 0 240 160" aria-hidden="true">
+        <rect width="240" height="160" fill="#f3f1ea" />
+        <path d="M0 118 C60 104 110 126 160 112 S220 96 240 102" stroke="#9cc3e6" stroke-width="12" fill="none" />
+        <g stroke="#d8d4c8" stroke-width="5"><path d="M10 20h150M10 44h150M10 68h150M10 92h150M24 8v100M58 8v100M92 8v100M126 8v100M160 8v100" /></g>
+        <g fill="#c9e3c0"><rect x="166" y="24" width="64" height="66" rx="6" /></g>
+        <ellipse cx="198" cy="57" rx="20" ry="16" fill="#fff" stroke="#888" stroke-width="2" />
+        <path d="M198 30c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#d9363e" />
+        <circle cx="198" cy="41" r="4" fill="#fff" />
+        <text x="12" y="150" font-family="Georgia, serif" font-size="11" fill="#555">MELBOURNE CBD</text>
+        <text x="180" y="86" font-family="Georgia, serif" font-size="9" fill="#2f6b3a">MCG</text>
+      </svg>
+    </div>
+
+    <p class="cb-item cb-note n-yellow" style="left:40%; top:6%; --r:5deg" data-drag title="Drag me"><i class="pin p-red" />cleared ✓</p>
+    <p class="cb-item cb-note n-green" style="left:92%; top:40%; --r:-6deg" data-drag title="Drag me"><i class="pin p-blue" />why five?</p>
+    <p class="cb-item cb-note n-pink" style="left:54%; top:72%; --r:3deg" data-drag title="Drag me"><i class="pin p-yellow" />cricket-obsessed?<br />confirmed.</p>
+  </div>
+</section>
+
+<style>
+  .cb { margin: 0 0 28px; }
+  .cb-board { position: relative; height: 560px; border-radius: 6px; border: 12px solid #cfd3d6; outline: 1px solid #9aa0a5; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 6px 24px rgba(60,30,10,.35), 0 14px 30px rgba(0,0,0,.18);
+    background: var(--cork), radial-gradient(ellipse at 40% 30%, #c8945c, #b07a44 60%, #9c6a39); overflow: hidden; }
+  .cb-board::before { content: ''; position: absolute; inset: -12px; border-radius: 6px; pointer-events: none; box-shadow: inset 0 0 0 12px rgba(255,255,255,.25); }
+  .cb-strings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .cb-strings line { stroke: #c0262d; stroke-width: 2; vector-effect: non-scaling-stroke; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
+
+  .cb-item { position: absolute; translate: -50% 0; rotate: var(--r, 0deg); z-index: 3; cursor: grab; touch-action: none; user-select: none; margin: 0; }
+  .cb-item :global(.sticker) { position: relative; box-shadow: 4px 6px 10px rgba(0,0,0,.3); }
+  .cb-item:global(.dragging) { cursor: grabbing; z-index: 50; }
+  .pin { position: absolute; left: 50%; top: -9px; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; z-index: 20; box-shadow: 2px 4px 4px rgba(0,0,0,.4), inset -3px -3px 5px rgba(0,0,0,.25), inset 3px 3px 4px rgba(255,255,255,.55); }
+  .p-red { background: #d9363e; } .p-blue { background: #2f6fd6; } .p-yellow { background: #f2c230; } .p-green { background: #2f9a4d; }
+
+  .cb-case { width: 250px; padding: 18px 18px 16px; background: #f7f3e8; box-shadow: 4px 8px 14px rgba(0,0,0,.35); text-align: center; background-image: repeating-linear-gradient(transparent 0 23px, rgba(60,90,160,.18) 23px 24px); }
+  .cb-case p { margin: 0; }
+  .cb-stamp { display: inline-block; font: 900 12px/1 "Courier New", monospace; letter-spacing: .18em; text-transform: uppercase; color: #b3262c; border: 2px solid currentColor; padding: 4px 8px; rotate: -4deg; }
+  .cb-title { font: 800 26px/1.1 Georgia, serif; color: #1b1b1b; margin-top: 10px !important; }
+  .cb-hand { font: 600 19px/1.15 "Caveat", "Comic Neue", cursive; color: #1d2b4a; margin-top: 8px !important; }
+
+  .cb-map { width: 250px; padding: 8px; background: #fff; box-shadow: 4px 8px 14px rgba(0,0,0,.35); }
+  .cb-map svg { display: block; width: 100%; height: auto; }
+
+  .cb-note { width: 120px; min-height: 96px; padding: 22px 10px 10px; font: 700 22px/1.05 "Caveat", "Comic Neue", cursive; color: #1d2b4a; text-align: center; box-shadow: 3px 6px 10px rgba(0,0,0,.3); }
+  .n-yellow { background: #f6e27a; } .n-green { background: #b9e6a3; } .n-pink { background: #f7b8d0; }
+
+  @media (max-width: 760px) {
+    .cb-board { height: auto; padding: 30px 14px; display: grid; gap: 30px; justify-items: center; }
+    .cb-item { position: relative; left: auto !important; top: auto !important; translate: none; }
+    .cb-strings { display: none; }
+  }
+</style>

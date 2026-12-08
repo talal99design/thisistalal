@@ -6,6 +6,7 @@ import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
 import CvPad from '../components/CvPad.astro';
+import CaseBoard from '../components/CaseBoard.astro';
 import auCrest from '../assets/cricket/au-crest.png';
 import Sprinkle from '../components/Sprinkle.astro';
 import stBat from '../assets/cricket/stickers/st-bat.png';
@@ -58,8 +59,8 @@ const studies = [
           <span class="tag-top">HELLO<br /><small>my name is</small></span><span class="tag-name">Talal</span>
         </div>
         <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
-        <div class="badges">
-          {VARIANT === 'cricket' ? (
+        <div class:list={["badges", VARIANT === 'cricket' && "badges--stack"]}>
+          {VARIANT === 'cricket' ? <>
           <div class="sticker visa-label" data-drag style="--r:4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
             <div class="vl-top"><img src={auCrest.src} alt="" class="vl-crest" /><span class="vl-country">AUSTRALIA</span></div>
             <dl class="vl-fields">
@@ -69,19 +70,15 @@ const studies = [
             <p class="vl-mrz" aria-hidden="true">V&lt;AUS&lt;&lt;PERMANENT&lt;RESIDENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
             <span class="pp-stamp" aria-hidden="true">APPROVED</span>
           </div>
-          ) : (
             <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#e04b4b" stroke="#1d1b3a" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="#1d1b3a" stroke-width="1.2"/></svg>
             <span>Melbourne based</span>
           </div>
-          )}
-          {VARIANT === 'cricket' ? (
-          <div class="sticker mel-label" data-drag style="--r:-6deg" title="Drag me" aria-label="Lives in Melbourne, Victoria, Australia">
-            <p class="ml-h">LIVES IN<br/>MELBOURNE</p>
-            <p class="ml-cap">The coffee is ridiculously good!!</p>
-            
+          </> : <>
+            <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#e04b4b" stroke="#1d1b3a" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="#1d1b3a" stroke-width="1.2"/></svg>
+            <span>Melbourne based</span>
           </div>
-          ) : (
             <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
             <span class="pr-stripe" aria-hidden="true"></span>
             <span class="pr-head"><span aria-hidden="true">🇦🇺</span> Commonwealth of Australia</span>
@@ -89,13 +86,6 @@ const studies = [
             <span class="pr-sub">Full working rights</span>
             <span class="pr-stamp" aria-hidden="true">✓ APPROVED</span>
           </div>
-          )}
-          {VARIANT === 'cricket' && (
-            <div class="sticker b-wwcc" data-drag style="--r:-3deg" title="Drag me">
-              <span class="wwcc-ic" aria-hidden="true">✓</span>
-              <span class="wwcc-txt"><b>Working with Children Check</b>Victoria · current to Dec 2031</span>
-            </div>
-          )}
           <div class="sticker b-exp" data-drag style="--r:-7deg" title="Drag me">
             <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
           </div>
@@ -103,6 +93,7 @@ const studies = [
             <span class="ind-label">Industries</span>
             <span class="ind-chips"><i class="c1">Fintech</i><i class="c2">Commerce</i><i class="c3">SaaS</i><i class="c4">Dating</i></span>
           </div>
+          </>}
         </div>
       </div>
       <div class="cta-row hero-cta">
@@ -113,6 +104,7 @@ const studies = [
   </Window>
 
   {VARIANT === 'cricket' ? <>
+    <CaseBoard />
     <div class="sprinkle">
       <Sprinkle src={stBat} alt="Cricket bat sticker" w={150} cls="hide-sm" style="--r:18deg; right:-100px; top:60px" />
       <Sprinkle src={stCa} alt="Cricket Australia logo sticker" w={120} style="--r:-8deg; right:120px; top:10px" />
