@@ -54,6 +54,9 @@ const studies = [
           <em>your next Community Digital<br />Support Specialist? :)</em>
         </div>
       )}
+      {VARIANT === 'cricket' && (
+        <svg class="cap-arrow" aria-hidden="true"><path class="ca-line" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" /><path class="ca-head" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      )}
       <div class="hero-copy">
         <div class:list={["sticker tag hs-tag", VARIANT === 'cricket' && "hs-hand"]} data-drag style="--r:-5deg" title="Drag me">
           <span class="tag-top">HELLO<br /><small>my name is</small></span><span class="tag-name">Talal</span>
@@ -155,6 +158,33 @@ const studies = [
     <span class="rc-label">read case study</span>
   </div>
   <script>
+    // Hand-drawn arrow from the HELLO tag to the cap in the hero photo (cricket only)
+    (() => {
+      const svg = document.querySelector('.cap-arrow');
+      if (!svg) return;
+      const stage = svg.closest('.hero-stage'), img = stage.querySelector('.hero-img'), tag = stage.querySelector('.hs-tag');
+      const CAP = [759, 300]; // cap position in the photo's own pixels
+      const draw = () => {
+        const S = stage.getBoundingClientRect(), I = img.getBoundingClientRect(), T = tag.getBoundingClientRect();
+        const nw = img.naturalWidth || 1199, nh = img.naturalHeight || 800;
+        const k = Math.max(I.width / nw, I.height / nh);
+        const cx = I.left - S.left + (I.width - nw * k) * 0.70 + CAP[0] * k;
+        const cy = I.top - S.top + (I.height - nh * k) * 0.72 + CAP[1] * k;
+        const sx = T.right - S.left + 12, sy = T.top - S.top + T.height * 0.35;
+        const ex = cx - 34, ey = cy - 6;
+        const mx = (sx + ex) / 2, my = Math.min(sy, ey) - 90;
+        svg.setAttribute('viewBox', `0 0 ${S.width} ${S.height}`);
+        svg.querySelector('.ca-line').setAttribute('d', `M${sx} ${sy} Q ${mx} ${my} ${ex} ${ey}`);
+        const a = Math.atan2(ey - my, ex - mx), L = 16;
+        const p = (d) => `${ex - L * Math.cos(a + d)} ${ey - L * Math.sin(a + d)}`;
+        svg.querySelector('.ca-head').setAttribute('d', `M${p(0.5)} L ${ex} ${ey} L ${p(-0.5)}`);
+      };
+      if (img.complete) draw(); else img.addEventListener('load', draw);
+      addEventListener('resize', draw);
+      addEventListener('pointerup', () => setTimeout(draw, 0));
+      addEventListener('pointermove', (e) => { if (e.buttons) draw(); });
+    })();
+
     const cur = document.querySelector<HTMLElement>('.read-cursor')!;
     const label = cur.querySelector<HTMLElement>('.rc-label')!;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
