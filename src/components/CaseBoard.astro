@@ -2,14 +2,14 @@
 // Detective corkboard: the facts about Talal, pinned and strung together.
 // Items are absolutely placed (percent of the board) and stay draggable.
 const pins = {
-  center: [50, 34],
-  wwcc: [19, 15],
-  exp: [80, 14],
-  ind: [76, 63],
-  map: [20, 58],
-  note1: [40, 6],
-  note2: [92, 40],
-  note3: [54, 72],
+  center: [50, 58.0],
+  wwcc: [19, 45.9],
+  exp: [80, 45.3],
+  ind: [76, 76.5],
+  map: [20, 73.3],
+  note1: [40, 40.2],
+  note2: [92, 61.8],
+  note3: [54, 82.2],
 };
 const strings: [keyof typeof pins, keyof typeof pins][] = [
   ['center', 'wwcc'], ['center', 'exp'], ['center', 'ind'], ['center', 'map'], ['center', 'note3'], ['wwcc', 'note1'], ['exp', 'note2'], ['map', 'note3'],
@@ -35,14 +35,59 @@ const torn = (() => { const pts: string[] = []; let seed = 7; const r = () => (s
       {strings.map(([a, b]) => <line x1={pins[a][0]} y1={pins[a][1]} x2={pins[b][0]} y2={pins[b][1]} />)}
     </svg>
 
-    <div class="cb-item cb-case" style="left:50%; top:34%; --r:-2deg" data-drag title="Drag me">
+    <figure class="cb-evo" aria-label="Talal's evolution: electronics engineer, then product designer (UX and UI), then ai-native product designer and product owner (product strategy, UX, UI and code tinkering)">
+      <p class="evo-kicker">exhibit A: the evolution</p>
+      <svg viewBox="0 0 1000 250" role="img" aria-hidden="true">
+        <defs>
+          <filter id="evo-rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+        </defs>
+        <g filter="url(#evo-rough)" stroke-linejoin="round" stroke-linecap="round">
+          <!-- 1. engineer -->
+          <text x="115" y="36" class="evo-h">engineer</text>
+          <rect x="30" y="80" width="170" height="112" rx="10" fill="#5cd9c9" stroke="#1f8f80" stroke-width="3.5"/>
+          <text x="115" y="124" class="evo-b">electronics</text><text x="115" y="146" class="evo-b">engineer</text>
+          <text x="115" y="172" class="evo-s">bachelor's, electrical eng.</text>
+          <path d="M32 222 C 90 218, 150 224, 200 220" class="evo-ul"/>
+
+          <!-- arrow 1 -->
+          <text x="282" y="96" class="evo-a">career switch</text>
+          <text x="282" y="116" class="evo-a evo-i">evolution #1</text>
+          <path d="M228 140 L 312 138 L 310 124 L 342 146 L 312 168 L 312 154 L 230 158 Z" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+
+          <!-- 2. product designer -->
+          <text x="470" y="36" class="evo-h">product designer</text>
+          <path d="M415 84 L 467 136 L 415 188 L 363 136 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <path d="M519 84 L 571 136 L 519 188 L 467 136 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <text x="415" y="143" class="evo-d">UX</text><text x="519" y="143" class="evo-d">UI</text>
+          <path d="M366 222 C 430 218, 510 225, 570 220" class="evo-ul"/>
+
+          <!-- arrow 2 -->
+          <text x="624" y="106" class="evo-a">evolution #2</text>
+          <path d="M584 140 L 638 138 L 636 124 L 664 146 L 638 168 L 638 154 L 586 158 Z" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+
+          <!-- 3. ai-native -->
+          <text x="845" y="20" class="evo-h evo-hs">ai-native product designer</text>
+          <text x="845" y="46" class="evo-h evo-hs">+ product owner</text>
+          <path d="M732 60 L 794 122 L 732 184 L 670 122 Z" fill="#fbc3ea" stroke="#e23fb6" stroke-width="3.5"/>
+          <path d="M958 60 L 1020 122 L 958 184 L 896 122 Z" fill="#fbc3ea" stroke="#e23fb6" stroke-width="3.5"/>
+          <text x="722" y="104" class="evo-p">product</text><text x="722" y="120" class="evo-p">strategy</text>
+          <text x="968" y="104" class="evo-p">code</text><text x="968" y="120" class="evo-p">tinkering</text>
+          <path d="M793 94 L 845 146 L 793 198 L 741 146 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <path d="M897 94 L 949 146 L 897 198 L 845 146 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+          <text x="793" y="153" class="evo-d">UX</text><text x="897" y="153" class="evo-d">UI</text>
+          <path d="M676 222 C 790 217, 910 225, 1016 220" class="evo-ul"/>
+        </g>
+      </svg>
+    </figure>
+
+    <div class="cb-item cb-case" style="left:50%; top:58.0%; --r:-2deg" data-drag title="Drag me">
       <i class="pin p-red" />
       <p class="cb-stamp">Case #3000</p>
       <p class="cb-title">Who is Talal?</p>
       <p class="cb-hand">Product designer · Melbourne<br />last seen: at the MCG</p>
     </div>
 
-    <div class="cb-item" style="left:19%; top:15%; --r:-4deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:19%; top:45.9%; --r:-4deg" data-drag title="Drag me">
       <i class="pin p-blue" />
       <div class="sticker b-wwcc">
         <span class="wwcc-ic" aria-hidden="true">✓</span>
@@ -50,14 +95,14 @@ const torn = (() => { const pts: string[] = []; let seed = 7; const r = () => (s
       </div>
     </div>
 
-    <div class="cb-item" style="left:80%; top:14%; --r:6deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:80%; top:45.3%; --r:6deg" data-drag title="Drag me">
       <i class="pin p-yellow" />
       <div class="sticker b-exp">
         <span class="exp-num">5</span><span class="exp-txt"><b>years</b>designing products</span>
       </div>
     </div>
 
-    <div class="cb-item" style="left:76%; top:63%; --r:-3deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:76%; top:76.5%; --r:-3deg" data-drag title="Drag me">
       <i class="pin p-green" />
       <div class="sticker b-ind">
         <span class="ind-label">Industries</span>
@@ -65,7 +110,7 @@ const torn = (() => { const pts: string[] = []; let seed = 7; const r = () => (s
       </div>
     </div>
 
-    <div class="cb-item cb-map" style="left:20%; top:58%; --r:3deg" data-drag title="Drag me" aria-label="Map of Melbourne CBD with the MCG marked">
+    <div class="cb-item cb-map" style="left:20%; top:73.3%; --r:3deg" data-drag title="Drag me" aria-label="Map of Melbourne CBD with the MCG marked">
       <i class="pin p-red" />
       <svg viewBox="0 0 240 160" aria-hidden="true">
         <rect width="240" height="160" fill="#f3f1ea" />
@@ -80,9 +125,9 @@ const torn = (() => { const pts: string[] = []; let seed = 7; const r = () => (s
       </svg>
     </div>
 
-    <p class="cb-item cb-note n-yellow" style="left:40%; top:6%; --r:5deg" data-drag title="Drag me"><i class="pin p-red" />cleared ✓</p>
-    <p class="cb-item cb-note n-green" style="left:92%; top:40%; --r:-6deg" data-drag title="Drag me"><i class="pin p-blue" />why five?</p>
-    <p class="cb-item cb-note n-pink" style="left:54%; top:72%; --r:3deg" data-drag title="Drag me"><i class="pin p-yellow" />cricket-obsessed?<br />confirmed.</p>
+    <p class="cb-item cb-note n-yellow" style="left:40%; top:40.2%; --r:5deg" data-drag title="Drag me"><i class="pin p-red" />cleared ✓</p>
+    <p class="cb-item cb-note n-green" style="left:92%; top:61.8%; --r:-6deg" data-drag title="Drag me"><i class="pin p-blue" />why five?</p>
+    <p class="cb-item cb-note n-pink" style="left:54%; top:82.2%; --r:3deg" data-drag title="Drag me"><i class="pin p-yellow" />cricket-obsessed?<br />confirmed.</p>
   </div>
   </div>
 </section>
@@ -90,12 +135,26 @@ const torn = (() => { const pts: string[] = []; let seed = 7; const r = () => (s
 <style>
   .cb { margin: 0 0 28px; }
   .cb-table { position: relative; padding: 40px 46px; border-radius: 8px; background-size: cover; background-position: center; box-shadow: inset 0 0 80px rgba(0,0,0,.45), 0 14px 30px rgba(0,0,0,.22); }
-  .cb-board { position: relative; height: 560px; rotate: -.6deg; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45));
+  .cb-board { position: relative; height: 880px; rotate: -.6deg; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45));
     background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 60%), repeating-linear-gradient(8deg, rgba(120,100,70,.035) 0 1px, transparent 1px 5px), repeating-linear-gradient(97deg, rgba(120,100,70,.03) 0 1px, transparent 1px 7px), #f3eee2; }
   .tape { position: absolute; translate: none; top: auto; left: auto; border: 0; z-index: 5; width: 110px; height: 30px; background: rgba(236,226,190,.82); box-shadow: 0 1px 3px rgba(0,0,0,.2); pointer-events: none;
     -webkit-mask-image: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)); }
   .tape.tp1 { left: -4px; top: 26px; rotate: -38deg; } .tape.tp2 { right: -4px; top: 26px; rotate: 38deg; }
   .tape.tp3 { left: -4px; bottom: 26px; rotate: 38deg; } .tape.tp4 { right: -4px; bottom: 26px; rotate: -38deg; }
+  .cb-evo { position: absolute; left: 4%; right: 4%; top: 2.5%; margin: 0; z-index: 3; }
+  .cb-evo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .evo-kicker { margin: 0 0 4px; font: 700 24px/1 "Caveat", cursive; color: #b3262c; rotate: -2deg; width: max-content; border-bottom: 2px solid currentColor; }
+  .cb-evo text { text-anchor: middle; fill: #1b1b1b; }
+  .evo-h { font: 700 30px "Caveat", "Comic Neue", cursive; }
+  .evo-hs { font-size: 25px; }
+  .evo-b { font: 800 17px "Helvetica Neue", Arial, sans-serif; fill: #10332e !important; }
+  .evo-s { font: 600 12px "Helvetica Neue", Arial, sans-serif; fill: #10332e !important; }
+  .evo-a { font: 600 19px "Caveat", "Comic Neue", cursive; }
+  .evo-i { font-style: italic; }
+  .evo-d { font: 800 18px "Helvetica Neue", Arial, sans-serif; fill: #fff !important; }
+  .evo-p { font: 800 12px "Helvetica Neue", Arial, sans-serif; fill: #6b1250 !important; }
+  .evo-ul { fill: none; stroke: #8a8a8a; stroke-width: 5; }
+
   .cb-strings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   .cb-strings line { stroke: #c0262d; stroke-width: 2; vector-effect: non-scaling-stroke; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
 
@@ -124,5 +183,7 @@ const torn = (() => { const pts: string[] = []; let seed = 7; const r = () => (s
     .cb-board { height: auto; padding: 30px 14px; display: grid; gap: 30px; justify-items: center; }
     .cb-item { position: relative; left: auto !important; top: auto !important; translate: none; }
     .cb-strings { display: none; }
+    .cb-evo { position: relative; left: auto; right: auto; top: auto; width: 100%; overflow-x: auto; }
+    .cb-evo svg { width: 640px; max-width: none; }
   }
 </style>
