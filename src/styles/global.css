@@ -644,3 +644,4 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .mel-tag .mt-fine { font: 600 12px/1.35 "Helvetica Neue", Arial, sans-serif; font-variant: small-caps; letter-spacing: .03em; color: #2a2a2a; }
 .cap-arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 @media (max-width: 760px) { .cap-arrow { display: none; } }
+.hero-note em { align-self: center; margin-top: 10px; }
