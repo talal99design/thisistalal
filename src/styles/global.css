@@ -622,3 +622,20 @@ body { background-color: var(--desk); background-image: radial-gradient(circle, 
 .visa-label .pp-stamp { right: -24px; bottom: -8px; }
 
 .badges.badges--stack { flex-direction: column; align-items: flex-start; }
+
+/* Melbourne based as a white woven bag label (cricket) */
+.sticker.mel-tag { display: block; width: 230px; padding: 16px 16px 12px; text-align: left; color: #1b1b1b; border: 0; border-radius: 10px;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px), #fbfbf7;
+  outline: 3px dotted rgba(255,255,255,.95); outline-offset: -2px; box-shadow: 0 0 0 1px #e2e2da, 0 8px 18px rgba(0,0,0,.3); }
+.mel-tag p { margin: 0; }
+.mel-tag .mt-h { font: 900 25px/.92 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; }
+.mel-tag .mt-fine { font: 600 7.5px/1.35 "Helvetica Neue", Arial, sans-serif; letter-spacing: .03em; margin-top: 9px; padding-top: 7px; border-top: 1px dashed #999; }
+.mel-tag .mt-grid { font: 600 7.5px/1.45 "Helvetica Neue", Arial, sans-serif; letter-spacing: .03em; margin-top: 6px; color: #333; }
+.mel-tag .mt-fields { margin: 6px 0 0; display: grid; gap: 1px; }
+.mel-tag .mt-fields div { display: flex; align-items: baseline; gap: 6px; border-bottom: 1px dotted #888; }
+.mel-tag dt { font: 700 7.5px "Helvetica Neue", Arial, sans-serif; letter-spacing: .05em; color: #555; width: 36px; flex: none; }
+.mel-tag dd { margin: 0; font: 600 19px/1.1 "Caveat", "Comic Neue", cursive; color: #1d2b4a; white-space: nowrap; }
+.badges--stack .visa-label { margin: 34px 0 -30px 0; }
+.badges--stack .mel-tag { margin-left: 210px; }
+.mel-tag .mt-fields div:last-child dd { font-size: 16.5px; }
+@media (max-width: 760px) { .badges--stack .mel-tag { margin-left: 40px; } .badges--stack .visa-label { margin: 30px 0 -10px 20px; } }

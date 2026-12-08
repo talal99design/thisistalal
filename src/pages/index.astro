@@ -61,7 +61,7 @@ const studies = [
         <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
         <div class:list={["badges", VARIANT === 'cricket' && "badges--stack"]}>
           {VARIANT === 'cricket' ? <>
-          <div class="sticker visa-label" data-drag style="--r:4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
+          <div class="sticker visa-label" data-drag style="--r:-45deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
             <div class="vl-top"><img src={auCrest.src} alt="" class="vl-crest" /><span class="vl-country">AUSTRALIA</span></div>
             <dl class="vl-fields">
               <div><dt>VISA TYPE</dt><dd>Permanent Resident (PR)</dd></div>
@@ -70,9 +70,13 @@ const studies = [
             <p class="vl-mrz" aria-hidden="true">V&lt;AUS&lt;&lt;PERMANENT&lt;RESIDENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
             <span class="pp-stamp" aria-hidden="true">APPROVED</span>
           </div>
-            <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#e04b4b" stroke="#1d1b3a" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff" stroke="#1d1b3a" stroke-width="1.2"/></svg>
-            <span>Melbourne based</span>
+            <div class="sticker mel-tag" data-drag style="--r:-8deg" title="Drag me" aria-label="Melbourne based. The coffee is ridiculously good!">
+            <p class="mt-h">MELBOURNE<br/>BASED</p>
+            <p class="mt-fine">THIS DESIGNER IS AN AUTHENTIC PRODUCT DESIGNER, NOW BASED IN MELBOURNE, AUSTRALIA.</p>
+            <dl class="mt-fields">
+              <div><dt>STYLE</dt><dd>Product designer</dd></div>
+              <div><dt>NOTE</dt><dd>coffee is ridiculously good!!</dd></div>
+            </dl>
           </div>
           </> : <>
             <div class="sticker b-loc" data-drag style="--r:-4deg" title="Drag me">
