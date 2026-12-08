@@ -2,17 +2,16 @@
 // Case file: facts about Talal on grid paper on the green cutting mat, pinned and strung together.
 // Items are absolutely placed (percent of the board) and stay draggable.
 const pins = {
-  center: [50, 47.5],
+  evo: [50, 31],
+  center: [50, 47],
   wwcc: [18, 38],
   exp: [82, 37],
-  ind: [19, 55.5],
-  plat: [81, 54],
-  map: [17, 75],
-  facts: [53, 71],
-  note3: [85, 78],
+  ind: [19, 58],
+  plat: [81, 57],
+  facts: [50, 68],
 };
 const strings: [keyof typeof pins, keyof typeof pins][] = [
-  ['center', 'wwcc'], ['center', 'exp'], ['center', 'ind'], ['center', 'plat'], ['center', 'facts'], ['ind', 'map'], ['exp', 'plat'], ['facts', 'note3'],
+  ['center', 'evo'], ['center', 'wwcc'], ['center', 'exp'], ['center', 'ind'], ['center', 'plat'], ['center', 'facts'],
 ];
 ---
 <h2 class="folder-label" id="case"><span class="folder" aria-hidden="true">🕵️</span> The case file</h2>
@@ -25,7 +24,6 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
     </svg>
 
     <figure class="cb-evo" aria-label="Talal's evolution: electronics engineer, then product designer (UX and UI), then ai-native product designer and product owner (product strategy, UX, UI and code tinkering)">
-      <p class="evo-kicker">exhibit A: the evolution</p>
       <svg viewBox="0 0 1000 250" role="img" aria-hidden="true">
         <defs>
           <filter id="evo-rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
@@ -69,11 +67,12 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </svg>
     </figure>
 
-    <div class="cb-item cb-case" style="left:50%; top:47.5%; --r:-2deg" data-drag title="Drag me">
+    <i class="pin p-red cb-evo-pin" style="left:50%; top:31%" aria-hidden="true" />
+    <p class="cb-label" style="left:50%; top:37.5%" aria-hidden="true">career evolution</p>
+
+    <div class="cb-item cb-case" style="left:50%; top:47%; --r:-2deg" data-drag title="Drag me">
       <i class="pin p-red" />
-      <p class="cb-stamp">Case #3000</p>
-      <p class="cb-title">Who is Talal?</p>
-      <p class="cb-hand">Product designer · Melbourne<br />last seen: at the MCG</p>
+      <p class="cb-name">Talal</p>
     </div>
 
     <div class="cb-item" style="left:18%; top:38%; --r:-4deg" data-drag title="Drag me">
@@ -91,7 +90,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </div>
     </div>
 
-    <div class="cb-item" style="left:19%; top:55.5%; --r:-3deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:19%; top:58%; --r:-3deg" data-drag title="Drag me">
       <i class="pin p-green" />
       <div class="sticker b-ind">
         <span class="ind-label">Industries</span>
@@ -99,7 +98,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </div>
     </div>
 
-    <div class="cb-item" style="left:81%; top:54%; --r:2deg" data-drag title="Drag me">
+    <div class="cb-item" style="left:81%; top:57%; --r:2deg" data-drag title="Drag me">
       <i class="pin p-red" />
       <div class="sticker b-ind cb-plat">
         <span class="ind-label">Platforms</span>
@@ -107,7 +106,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </div>
     </div>
 
-    <div class="cb-item cb-facts" style="left:53%; top:71%; --r:-1.5deg" data-drag title="Drag me">
+    <div class="cb-item cb-facts" style="left:50%; top:68%; --r:-1.5deg" data-drag title="Drag me">
       <i class="pin p-blue" />
       <p class="cf-h">fun facts <span>(verified)</span></p>
       <ul>
@@ -119,22 +118,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       </ul>
     </div>
 
-    <div class="cb-item cb-map" style="left:17%; top:75%; --r:3deg" data-drag title="Drag me" aria-label="Map of Melbourne CBD with the MCG marked">
-      <i class="pin p-red" />
-      <svg viewBox="0 0 240 160" aria-hidden="true">
-        <rect width="240" height="160" fill="#f3f1ea" />
-        <path d="M0 118 C60 104 110 126 160 112 S220 96 240 102" stroke="#9cc3e6" stroke-width="12" fill="none" />
-        <g stroke="#d8d4c8" stroke-width="5"><path d="M10 20h150M10 44h150M10 68h150M10 92h150M24 8v100M58 8v100M92 8v100M126 8v100M160 8v100" /></g>
-        <g fill="#c9e3c0"><rect x="166" y="24" width="64" height="66" rx="6" /></g>
-        <ellipse cx="198" cy="57" rx="20" ry="16" fill="#fff" stroke="#888" stroke-width="2" />
-        <path d="M198 30c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#d9363e" />
-        <circle cx="198" cy="41" r="4" fill="#fff" />
-        <text x="12" y="150" font-family="Georgia, serif" font-size="11" fill="#555">MELBOURNE CBD</text>
-        <text x="180" y="86" font-family="Georgia, serif" font-size="9" fill="#2f6b3a">MCG</text>
-      </svg>
-    </div>
 
-    <p class="cb-item cb-note n-pink" style="left:85%; top:78%; --r:4deg" data-drag title="Drag me"><i class="pin p-yellow" />cricket-obsessed?<br />confirmed.</p>
   </div>
   </div>
 </section>
@@ -153,7 +137,7 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
       radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.08), transparent 60%);
     background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 960px 960px, 100% 100%; }
   /* blue grid paper */
-  .cb-board { position: relative; height: 980px; rotate: -.6deg; box-shadow: 0 10px 22px rgba(0,0,0,.4);
+  .cb-board { position: relative; height: 960px; rotate: -.6deg; box-shadow: 0 10px 22px rgba(0,0,0,.4);
     background-color: #fdfdfb;
     background-image:
       linear-gradient(rgba(40,140,220,.55) 1.2px, transparent 1.2px),
@@ -189,7 +173,10 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
   .pin { position: absolute; left: 50%; top: -9px; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; z-index: 20; box-shadow: 2px 4px 4px rgba(0,0,0,.4), inset -3px -3px 5px rgba(0,0,0,.25), inset 3px 3px 4px rgba(255,255,255,.55); }
   .p-red { background: #d9363e; } .p-blue { background: #2f6fd6; } .p-yellow { background: #f2c230; } .p-green { background: #2f9a4d; }
 
-  .cb-case { width: 250px; padding: 18px 18px 16px; background: #f7f3e8; box-shadow: 4px 8px 14px rgba(0,0,0,.35); text-align: center; background-image: repeating-linear-gradient(transparent 0 23px, rgba(60,90,160,.18) 23px 24px); }
+  .cb-name { margin: 0; font: 700 64px/1 "Caveat", "Comic Neue", cursive; color: #1d2b4a; }
+  .cb-evo-pin { position: absolute; translate: -50% -50%; z-index: 6; }
+  .cb-label { position: absolute; z-index: 4; translate: -50% -50%; rotate: -3deg; margin: 0; padding: 3px 12px 4px; background: #fffbe6; border: 1.5px solid #1d2b4a; border-radius: 4px; box-shadow: 2px 3px 0 rgba(0,0,0,.18); font: 700 22px/1 "Caveat", "Comic Neue", cursive; color: #b3262c; white-space: nowrap; }
+  .cb-case { width: 220px; padding: 22px 18px 18px; background: #f7f3e8; box-shadow: 4px 8px 14px rgba(0,0,0,.35); text-align: center; background-image: repeating-linear-gradient(transparent 0 23px, rgba(60,90,160,.18) 23px 24px); }
   .cb-case p { margin: 0; }
   .cb-stamp { display: inline-block; font: 900 12px/1 "Courier New", monospace; letter-spacing: .18em; text-transform: uppercase; color: #b3262c; border: 2px solid currentColor; padding: 4px 8px; rotate: -4deg; }
   .cb-title { font: 800 26px/1.1 Georgia, serif; color: #1b1b1b; margin-top: 10px !important; }
@@ -216,7 +203,8 @@ const strings: [keyof typeof pins, keyof typeof pins][] = [
     .tape.tp1, .tape.tp3 { left: -14px; } .tape.tp2, .tape.tp4 { right: -14px; }
     .cb-board { height: auto; padding: 30px 14px; display: grid; gap: 30px; justify-items: center; }
     .cb-item { position: relative; left: auto !important; top: auto !important; translate: none; }
-    .cb-strings { display: none; }
+    .cb-strings, .cb-evo-pin { display: none; }
+    .cb-label { position: relative; left: auto !important; top: auto !important; translate: none; order: -1; }
     .cb-evo { position: relative; left: auto; right: auto; top: auto; width: 100%; overflow-x: auto; }
     .cb-evo svg { width: 640px; max-width: none; }
     .cb-facts { width: auto; max-width: 100%; }
