@@ -6,6 +6,7 @@ import Notes from '../components/Notes.astro';
 import EqlBanner from '../components/EqlBanner.astro';
 import CricketBanner from '../components/CricketBanner.astro';
 import CvPad from '../components/CvPad.astro';
+import prPassport from '../assets/cricket/pr-passport.jpg';
 import Sprinkle from '../components/Sprinkle.astro';
 import stBat from '../assets/cricket/stickers/st-bat.png';
 import stCa from '../assets/cricket/stickers/st-ca.png';
@@ -72,13 +73,21 @@ const studies = [
             <span>Melbourne based</span>
           </div>
           )}
-          <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
+          {VARIANT === 'cricket' ? (
+          <div class="sticker pr-pass" data-drag style={`--r:4deg; background-image:url(${prPassport.src})`} title="Drag me" aria-label="Australian Permanent Resident (PR), full working rights, approved">
+            <strong>Permanent Resident (PR)</strong>
+            <span class="pp-sub">Full working rights</span>
+            <span class="pp-stamp" aria-hidden="true">APPROVED</span>
+          </div>
+          ) : (
+            <div class="sticker b-pr" data-drag style="--r:3deg" title="Drag me">
             <span class="pr-stripe" aria-hidden="true"></span>
             <span class="pr-head"><span aria-hidden="true">🇦🇺</span> Commonwealth of Australia</span>
             <strong>Permanent Resident (PR)</strong>
             <span class="pr-sub">Full working rights</span>
             <span class="pr-stamp" aria-hidden="true">✓ APPROVED</span>
           </div>
+          )}
           {VARIANT === 'cricket' && (
             <div class="sticker b-wwcc" data-drag style="--r:-3deg" title="Drag me">
               <span class="wwcc-ic" aria-hidden="true">✓</span>
