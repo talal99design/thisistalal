@@ -1,5 +1,26 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "redirects": [{ "source": "/cricket", "destination": "/cricket/", "permanent": false }]
+  "redirects": [
+    {
+      "source": "/cricket",
+      "destination": "/cricket/",
+      "permanent": false
+    },
+    {
+      "source": "/cricket/bridge",
+      "destination": "/cricket/bridge/",
+      "permanent": false
+    },
+    {
+      "source": "/bridge",
+      "destination": "/cricket/bridge/",
+      "permanent": false
+    },
+    {
+      "source": "/bridge/",
+      "destination": "/cricket/bridge/",
+      "permanent": false
+    }
+  ]
 }
