@@ -104,6 +104,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .view{position:relative}.cs{position:absolute;z-index:8;width:var(--w);rotate:var(--r,0deg);cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.22));transition:scale .15s}.cs:hover{scale:1.06}.cs.dragging{cursor:grabbing;scale:1.1;z-index:60}
 .heart{width:.8em;height:.75em;vertical-align:-.05em;overflow:visible}
 @media(max-width:700px){.cs{--w:64px!important}}
+.ch{position:absolute;margin:0;font:700 clamp(20px,2.6vw,28px)/1 "Caveat",cursive;color:var(--pink);white-space:nowrap;pointer-events:none;animation:bob 1.6s ease-in-out infinite;z-index:7}.ch-in{position:static;display:inline-block;font-size:.55em;vertical-align:middle;rotate:-4deg}.ch.done{display:none}
+@media(prefers-reduced-motion:reduce){.ch{animation:none}}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,30,20,.86);display:none;place-items:center;padding:20px;cursor:zoom-out}
 .lb.on{display:grid}
 .lb img{max-width:100%;max-height:84vh;object-fit:contain;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#fff}
@@ -142,6 +144,8 @@ button{font:inherit;color:inherit;cursor:pointer}
           <path class="edge-hit" d="M180 608 L 820 608"/>
         </g>
       </svg>
+      <p class="ch" id="ch-line" style="left:50%;top:97%;translate:-50% 0">↑ click the line ↑</p>
+      <p class="ch" id="ch-com" style="left:62%;top:6%;rotate:-6deg">← click here</p>
       <p class="soon" id="soon">fans, volunteers, families… more coming soon ✎</p>
       <button class="vx top-v" id="vtop" style="left:50%;top:9%;--tint:var(--yellow)" aria-label="Community: open"><b>community <svg class="heart" viewBox="0 0 40 36" aria-label="heart"><path d="M20 33 C 6 23, 1 15, 4 9 C 7 2, 16 2, 20 10 C 24 2, 33 2, 36 9 C 39 15, 34 23, 20 33 Z" fill="#ff5a6e" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" filter="url(#rough)"/></svg></b></button>
       <div class="vx" style="left:16%;top:88%;--tint:var(--teal)"><b>CA digital &amp; tech team</b></div>
@@ -161,7 +165,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="view" id="v-bb" aria-label="Bread and butter">
     <img class="cs" src="img/st/cap.png" alt="baggy green sticker" draggable="false" style="right:3%;top:20px;--w:130px;--r:10deg" title="drag me">
     <div class="top">
-      <div><h2>this line has been my <button class="hl hlbtn" id="bbbtn" aria-expanded="false">bread and butter</button></h2>
+      <div><h2>this line has been my <button class="hl hlbtn" id="bbbtn" aria-expanded="false">bread and butter</button> <span class="ch ch-in" id="ch-bb">← click here</span></h2>
         
       </div>
       
@@ -186,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </figure>
 
 
-    <div class="cta"><button class="btn" data-go="examples">examples</button></div>
+    <div class="cta"><button class="btn" data-go="examples">examples</button><span class="ch ch-in" id="ch-ex" style="font-size:26px">← click here</span></div>
     </div>
   </section>
 
@@ -243,18 +247,19 @@ render('rows',rows);render('rows-com',com);
 // views + hash routing
 const views={bread:'v-bb',examples:'v-ex',community:'v-com'};
 const go=h=>{const v=document.getElementById(views[h]);if(!v)return;v.classList.add('on');requestAnimationFrame(()=>v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}))};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='examples')done('ch-ex');go(b.dataset.go)}});
 const bbb=document.getElementById('bbbtn'),bbm=document.getElementById('bb-more');
-bbb.addEventListener('click',()=>{bbm.hidden=false;bbb.setAttribute('aria-expanded','true');requestAnimationFrame(()=>bbm.scrollIntoView({behavior:'smooth',block:'center'}))});
+bbb.addEventListener('click',()=>{done('ch-bb');bbm.hidden=false;bbb.setAttribute('aria-expanded','true');requestAnimationFrame(()=>bbm.scrollIntoView({behavior:'smooth',block:'center'}))});
 document.querySelectorAll('.cs').forEach(el=>{let sx,sy,ox=0,oy=0,d=false;
   el.addEventListener('pointerdown',e=>{d=true;sx=e.clientX-ox;sy=e.clientY-oy;el.setPointerCapture(e.pointerId);el.classList.add('dragging');e.preventDefault()});
   el.addEventListener('pointermove',e=>{if(!d)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=ox+'px '+oy+'px'});
   const end=()=>{d=false;el.classList.remove('dragging')};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)});
+const done=id=>document.getElementById(id)?.classList.add('done');
 const edge=document.getElementById('edge');
-edge.addEventListener('click',()=>go('bread'));
+edge.addEventListener('click',()=>{done('ch-line');go('bread')});
 edge.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('bread')}});
 const soon=document.getElementById('soon');let st;
-document.getElementById('vtop').addEventListener('click',()=>go('community'));
+document.getElementById('vtop').addEventListener('click',()=>{done('ch-com');go('community')});
 document.getElementById('research').addEventListener('click',e=>zoom(e.currentTarget));
 document.getElementById('yt').addEventListener('click',e=>{if(!e.target.closest('a'))zoom(e.currentTarget)});
 
