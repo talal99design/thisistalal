@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/cricket/bridge/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>how I see this role · Talal Athar</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A hand-drawn interview board on blue grid paper taped to a green cutting mat. A marker triangle links community, a digital and tech team, and vendors, with a stick figure in the middle. Clicking the bottom line opens a career evolution sketch, then draggable carousels of design work: wireframes, final screens, sketches, whiteboards and workshops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap">
+<style>
+/* VOICE: personal, playful, confident; an interview prop he can click through live.
+   IDEA: the "case file" board: blue grid paper taped onto a green self-healing cutting mat, marker everywhere.
+   PICTURE: a big hand-drawn triangle with a stick figure in the middle; the bottom line is the door to the rest.
+   COLOUR and TYPE: mat green, grid blue, black marker, tints teal/purple/pink/yellow; Caveat handwriting.
+   LAYOUT: one board, three views (triangle, bread and butter, examples) swapped in place, hash-routed. */
+:root{color-scheme:light;--ink:#1b1b1b;--pink:#e23fb6;--teal:#a8ece2;--purple:#ddcfff;--pinkt:#fbd3ef;--yellow:#fff0a8;--orange:#ffc2ab}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100vh;color:var(--ink);font:600 20px/1.25 "Caveat","Comic Neue",cursive;overflow-x:clip;
+  background-color:#2e7b57;
+  background-image:linear-gradient(rgba(255,255,255,.32) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.32) 1.5px,transparent 1.5px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),transparent 60%);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100%;padding:clamp(18px,4vw,48px) clamp(10px,4vw,50px)}
+.board{position:relative;max-width:1180px;margin:0 auto;min-height:calc(100vh - 2*clamp(18px,4vw,48px));rotate:-.4deg;box-shadow:0 12px 26px rgba(0,0,0,.4);padding:clamp(18px,3vw,40px);
+  background-color:#fdfdfb;background-image:linear-gradient(rgba(40,140,220,.55) 1.2px,transparent 1.2px),linear-gradient(90deg,rgba(40,140,220,.55) 1.2px,transparent 1.2px),linear-gradient(rgba(70,160,230,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(70,160,230,.28) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:14px 14px}
+.tape{position:absolute;z-index:20;width:110px;height:30px;background:rgba(236,226,190,.85);box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none}
+.t1{left:-30px;top:14px;rotate:-38deg}.t2{right:-30px;top:14px;rotate:38deg}.t3{left:-30px;bottom:14px;rotate:38deg}.t4{right:-30px;bottom:14px;rotate:-38deg}
+.view{display:none}.view.on{display:block;animation:in .35s ease}#v-tri{display:block}.view+.view.on{margin-top:56px;padding-top:40px;border-top:3px dashed rgba(27,27,27,.35)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.hint{animation:none!important}}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:30px}
+.hlbtn{border:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted 3px;text-underline-offset:6px}.hlbtn:hover{background:linear-gradient(transparent 50%,rgba(251,195,234,.95) 50% 95%,transparent 95%)}.hlbtn:focus-visible{outline:3px dashed var(--pink);outline-offset:4px}#bb-more{animation:in .35s ease}
+.hl{background:linear-gradient(transparent 55%,rgba(255,226,90,.9) 55% 92%,transparent 92%);padding:0 4px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:8px}
+.sub{margin:4px 0 0;font-size:22px;color:#333}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{position:relative;isolation:isolate;border:0;background:none;padding:10px 20px;min-height:44px;font:700 24px/1 "Caveat",cursive}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:12px;background:var(--tint,#fff);filter:url(#rough);transition:transform .15s}
+.btn:hover::before{transform:rotate(-1.5deg) scale(1.04)}
+.btn:focus-visible{outline:3px dashed var(--pink);outline-offset:4px}
+.back{--tint:#fff;font-size:21px;padding:8px 16px}
+/* triangle */
+.tri{position:relative;width:100%;max-width:min(1000px,calc((100vh - 260px)*1.39));min-width:min(100%,520px);margin:0 auto;aspect-ratio:1000/720}
+.tri>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ln2{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;opacity:.55}
+.edge-hit{fill:none;stroke:transparent;stroke-width:56;cursor:pointer;pointer-events:stroke}
+.edge-ink{transition:stroke .2s,stroke-width .2s}
+.edgeg:hover .edge-ink,.edgeg:focus .edge-ink{stroke:var(--pink);stroke-width:8}
+.edgeg:focus{outline:none}
+.edgeg:focus-visible .edge-ink{stroke:var(--pink);stroke-width:9}
+.hint{position:absolute;left:50%;top:97%;translate:-50% 0;margin:0;font:700 clamp(20px,2.6vw,28px)/1 "Caveat",cursive;color:var(--pink);white-space:nowrap;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.vx{position:absolute;translate:-50% -50%;width:max-content;max-width:min(300px,36vw);padding:10px 16px 12px;isolation:isolate;text-align:center;border:0;background:none;font:600 clamp(15px,1.9vw,21px)/1.15 "Caveat",cursive}
+.vx::before{content:'';position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:12px;background:var(--tint);filter:url(#rough)}
+.vx b{display:block;font-size:clamp(22px,3.4vw,36px);line-height:1}
+@media(min-width:701px){.vx{max-width:none;white-space:nowrap}}
+.vx.top-v{cursor:pointer}.vx.top-v:hover::before{transform:rotate(2deg)}
+.soon{position:absolute;left:50%;top:-2%;translate:-50% -100%;margin:0;background:var(--yellow);padding:8px 14px;border:3px solid var(--ink);border-radius:4px;rotate:-3deg;box-shadow:3px 4px 0 rgba(0,0,0,.18);font-size:22px;white-space:nowrap;display:none;z-index:6}
+.soon.on{display:block;animation:in .3s ease}
+.me{position:absolute;left:50%;top:58%;translate:-50% -50%;width:clamp(110px,17%,170px);text-align:center}
+.me svg{width:100%;height:auto;overflow:visible}
+.me p{margin:-4px 0 0;font:700 clamp(26px,4vw,44px)/1 "Caveat",cursive}
+.me small{display:block;font-size:clamp(15px,1.8vw,20px);color:#444}
+/* bread and butter */
+.evo{margin:18px auto 6px;max-width:800px}
+.evo svg{display:block;width:100%;height:auto;overflow:visible}
+.evo text{text-anchor:middle;fill:var(--ink)}
+.evo-h{font:700 30px "Caveat",cursive}.evo-hs{font-size:25px}.evo-b{font:700 25px "Caveat",cursive}.evo-s{font:600 17px "Caveat",cursive}.evo-a{font:600 19px "Caveat",cursive}
+.evo-d{font:700 28px "Caveat",cursive;fill:#fff!important}.evo-p{font:700 17px "Caveat",cursive;fill:#6b1250!important}.evo-ul{fill:none;stroke:#8a8a8a;stroke-width:5}
+.edge-chip{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:22px;margin-top:6px}
+.edge-chip span{border:3px solid var(--ink);border-radius:10px;padding:2px 10px;background:var(--tint)}
+.edge-chip svg{width:70px;height:20px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:22px 0 26px}
+.note{position:relative;isolation:isolate;padding:16px 18px 18px;rotate:var(--r)}
+.note::before{content:'';position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:12px;background:var(--tint);filter:url(#rough)}
+.note h3{font-size:30px;margin-bottom:6px}
+.note ul{margin:0;padding-left:18px}.note li{margin:3px 0}
+.cta{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.cta .btn{--tint:var(--pinkt);font-size:30px;padding:12px 28px}
+.cta p{margin:0;color:var(--pink);font-size:24px;rotate:-3deg}
+/* examples */
+.row{margin:26px 0 8px}
+.row-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.row-h h3{background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 4px}
+.row-h p{margin:0;color:#444;font-size:20px}
+.ctl{margin-left:auto;display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:#fff;font:700 24px/1 "Caveat",cursive}
+.ctl button:hover{background:var(--yellow)}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 6px 22px;cursor:grab;scrollbar-width:thin;overscroll-behavior-x:contain}
+.track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.ph{flex:none;scroll-snap-align:start;margin:0;background:#fff;padding:10px 10px 8px;box-shadow:0 6px 16px rgba(0,0,0,.22);rotate:var(--r);transition:rotate .2s,transform .2s;position:relative}
+.ph:hover{rotate:0deg;transform:translateY(-4px)}
+.ph::after{content:'';position:absolute;left:50%;top:-12px;width:80px;height:24px;translate:-50% 0;rotate:-3deg;background:rgba(236,226,190,.85);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.ph img{display:block;height:clamp(200px,34vw,360px);width:auto;max-width:min(78vw,900px);object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ph.wide img{height:clamp(150px,22vw,250px);object-fit:contain;background:#fafafa}
+.ph figcaption{font-size:20px;padding:6px 4px 0}
+.hero-ph{margin:22px auto 10px;background:#fff;padding:12px 12px 8px;box-shadow:0 8px 20px rgba(0,0,0,.25);rotate:-.4deg;cursor:zoom-in;position:relative;max-width:1100px}
+.hero-ph::after{content:'';position:absolute;left:50%;top:-12px;width:110px;height:26px;translate:-50% 0;rotate:-2deg;background:rgba(236,226,190,.85)}
+.hero-ph img{display:block;width:100%;height:auto}.hero-ph figcaption{font-size:21px;padding:8px 4px 0}
+.view{position:relative}.cs{position:absolute;z-index:8;width:var(--w);rotate:var(--r,0deg);cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.22));transition:scale .15s}.cs:hover{scale:1.06}.cs.dragging{cursor:grabbing;scale:1.1;z-index:60}
+.heart{width:.8em;height:.75em;vertical-align:-.05em;overflow:visible}
+@media(max-width:700px){.cs{--w:64px!important}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,30,20,.86);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:84vh;object-fit:contain;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#fff}
+.lb p{color:#fff;font-size:26px;margin:10px 0 0;text-align:center}
+@media(max-width:700px){
+  .notes{grid-template-columns:1fr}
+  .vx{max-width:42vw;padding:6px 8px 8px}
+  .hint{top:93%}
+  .tape{width:70px;height:22px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter><filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs></svg>
+
+<main class="board">
+  <span class="tape t1"></span><span class="tape t2"></span><span class="tape t3"></span><span class="tape t4"></span>
+
+  <!-- VIEW 1: triangle -->
+  <section class="view" id="v-tri" aria-label="The triangle">
+    <img class="cs" src="img/st/bat.png" alt="cricket bat sticker" draggable="false" style="left:2%;top:34%;--w:130px;--r:-14deg" title="drag me">
+    <img class="cs" src="img/st/ca.png" alt="Cricket Australia sticker" draggable="false" style="right:2%;top:2%;--w:110px;--r:8deg" title="drag me">
+    <img class="cs" src="img/st/stumps.png" alt="stumps sticker" draggable="false" style="right:6%;top:46%;--w:80px;--r:6deg" title="drag me">
+    <div class="top">
+      <div><h1>how I see <span class="hl">this role</span></h1></div>
+    </div>
+    <div class="tri">
+      <svg viewBox="0 0 1000 720" aria-hidden="false">
+        <g filter="url(#rough2)">
+          <path class="ln" d="M500 112 L 156 606"/><path class="ln2" d="M506 120 L 164 600"/>
+          <path class="ln" d="M500 112 L 846 606"/><path class="ln2" d="M494 120 L 838 600"/>
+          <path class="ln2" d="M166 614 C 400 610, 600 618, 834 612"/>
+        </g>
+        <g class="edgeg" id="edge" tabindex="0" role="button" aria-label="The line between the digital team and vendors: open">
+          <path class="ln edge-ink" d="M156 606 C 380 600, 620 612, 846 606" filter="url(#rough2)"/>
+          <path class="edge-hit" d="M180 608 L 820 608"/>
+        </g>
+      </svg>
+      <p class="soon" id="soon">fans, volunteers, families… more coming soon ✎</p>
+      <button class="vx top-v" id="vtop" style="left:50%;top:9%;--tint:var(--yellow)" aria-label="Community: open"><b>community <svg class="heart" viewBox="0 0 40 36" aria-label="heart"><path d="M20 33 C 6 23, 1 15, 4 9 C 7 2, 16 2, 20 10 C 24 2, 33 2, 36 9 C 39 15, 34 23, 20 33 Z" fill="#ff5a6e" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" filter="url(#rough)"/></svg></b></button>
+      <div class="vx" style="left:16%;top:88%;--tint:var(--teal)"><b>CA digital &amp; tech team</b></div>
+      <div class="vx" style="left:84%;top:88%;--tint:var(--purple)"><b>vendors</b></div>
+      <div class="me">
+        <svg viewBox="0 0 120 170" aria-hidden="true"><g class="ln" style="stroke-width:5" filter="url(#rough)">
+          <circle cx="60" cy="32" r="22" fill="#fff"/><path d="M52 30 v2 M68 30 v2 M50 42 Q60 50 70 42"/>
+          <path d="M60 54 L60 112 M60 72 L28 54 M60 72 L94 50 M60 112 L36 160 M60 112 L84 160"/>
+        </g></svg>
+        <p>talal<small>the bridge</small></p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- VIEW 2: bread and butter -->
+  <section class="view" id="v-bb" aria-label="Bread and butter">
+    <img class="cs" src="img/st/cap.png" alt="baggy green sticker" draggable="false" style="right:3%;top:20px;--w:130px;--r:10deg" title="drag me">
+    <div class="top">
+      <div><h2>this line has been my <button class="hl hlbtn" id="bbbtn" aria-expanded="false">bread and butter</button></h2>
+        
+      </div>
+      
+    </div>
+
+    <div id="bb-more" hidden>
+    <figure class="evo" aria-label="Career evolution: electronics engineer, then UX/UI product designer">
+      <svg viewBox="10 0 590 250" aria-hidden="true"><g filter="url(#rough)" stroke-linejoin="round" stroke-linecap="round">
+        <text x="115" y="36" class="evo-h">engineer</text>
+        <rect x="30" y="80" width="170" height="112" rx="10" fill="#5cd9c9" stroke="#1f8f80" stroke-width="3.5"/>
+        <text x="115" y="122" class="evo-b">electronics</text><text x="115" y="146" class="evo-b">engineer</text>
+        <text x="115" y="174" class="evo-s">bachelor's, electrical eng.</text>
+        <path d="M32 222 C 90 218, 150 224, 200 220" class="evo-ul"/>
+        <text x="282" y="112" class="evo-a">career switch</text>
+        <path d="M228 140 L 312 138 L 310 124 L 342 146 L 312 168 L 312 154 L 230 158 Z" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+        <text x="470" y="36" class="evo-h">product designer</text>
+        <path d="M415 84 L 467 136 L 415 188 L 363 136 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+        <path d="M519 84 L 571 136 L 519 188 L 467 136 Z" fill="#8a52ff" stroke="#1b1b1b" stroke-width="4"/>
+        <text x="415" y="145" class="evo-d">UX</text><text x="519" y="145" class="evo-d">UI</text>
+        <path d="M366 222 C 430 218, 510 225, 570 220" class="evo-ul"/>
+      </g></svg>
+    </figure>
+
+
+    <div class="cta"><button class="btn" data-go="examples">examples</button></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: community -->
+  <section class="view" id="v-com" aria-label="Community">
+    <img class="cs" src="img/st/zing.png" alt="zing stumps sticker" draggable="false" style="right:24%;top:0;--w:44px;--r:-8deg" title="drag me">
+    <div class="top">
+      <div><h2>I go <span class="hl">where the people are</span></h2><p class="sub">research with real users, then teaching what I learn · click to zoom</p></div>
+      
+    </div>
+    <figure class="hero-ph" id="research"><img src="img/researcher.jpg" alt="Field research: usability testing, user research, observing shoppers in malls, localised solutions, journey mapping, facilitating design sprints, method acting a day as my end user" draggable="false"><figcaption>usability testing · user research · watching shoppers in malls · journey mapping · design sprints · method acting: a day as my end user</figcaption></figure>
+    <div id="rows-com"></div>
+    <div class="row"><div class="row-h" style="--hl:#ffc2ab"><h3>I'm a YouTuber too</h3><p>design thinking for 1k+ subscribers · <a href="https://youtube.com/c/xytalal" target="_blank" rel="noopener" style="color:inherit">youtube.com/c/xytalal</a></p></div>
+    <figure class="hero-ph" id="yt" style="max-width:760px;rotate:.6deg"><img src="img/youtube.jpg" alt="xyTalal YouTube channel: videos on UX writing, UX vs UI, Fitts's law, design intuition and more" draggable="false"><figcaption>xyTalal: UX writing, UX vs UI, Fitts's law, becoming a UX designer…</figcaption></figure></div>
+  </section>
+
+  <!-- VIEW 3: examples -->
+  <section class="view" id="v-ex" aria-label="Examples">
+    <img class="cs" src="img/st/bat.png" alt="cricket bat sticker" draggable="false" style="right:22%;top:10px;--w:100px;--r:22deg" title="drag me">
+    <div class="top">
+      <div><h2>receipts <span class="hl">from the work</span></h2><p class="sub">drag, swipe or use the arrows · click a photo to zoom</p></div>
+      
+    </div>
+    <div id="rows"></div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Zoomed photo"><div><img id="lbimg" alt=""><p id="lbcap"></p></div></div>
+
+<script>
+{
+const rows=[
+  {t:'trikl onboarding',d:'wireframes first, then the final screens',hl:'#fbd3ef',items:[
+    ['img/trikl-wire.jpg','wireframes: hook → urgency → belief → make them believe → seal the deal',1],
+    ['img/trikl-final.jpg','final onboarding screens',1]]},
+  {t:'KYC flow',d:'verify identity without losing people',hl:'#ddcfff',items:[['img/kyc.jpg','KYC: ID card front and back, selfie, financial info',1]]},
+  {t:'sketches',d:'paper before pixels',hl:'#fff0a8',items:[
+    ['img/sketch-paper.jpg','screen sketches over coffee'],['img/sketch-notebook.jpg','flow mapping in the notebook'],['img/sketch-ipad.jpg','sketches next to the iPad flow']]},
+  {t:'whiteboards',d:'thinking out loud with the team',hl:'#a8ece2',items:[
+    ['img/whiteboard-notes.jpg','planning on the whiteboard'],['img/whiteboard-talk.jpg','walking the team through a flow']]},
+  {t:'workshops',d:'getting everyone in one room',hl:'#ffc2ab',items:[['img/workshop.jpg','workshops with stakeholders',1]]},
+  {t:'Integry',d:'B2B SaaS for app integrations',hl:'#a8ece2',items:[['img/integry.jpg','Integry: actions across connected apps']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rot=i=>[-1.6,1.2,-.6,1.8,-1.1][i%5];
+const com=[{t:'where I\'ve trained people',d:'workshops, classes and talks on design thinking',hl:'#fff0a8',items:[
+  ['img/train-class.jpg','a full room after a design thinking session'],['img/train-sketch.jpg','"on a blank page, draw…": live exercise'],['img/train-story.jpg','teaching storytelling balance'],['img/train-group.jpg','students after a workshop'],['img/train-activate.jpg','training cohort']]}];
+const render=(id,rows)=>document.getElementById(id).innerHTML=rows.map((r,ri)=>`
+  <div class="row"><div class="row-h" style="--hl:${r.hl}"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>
+  ${r.items.length>1?`<div class="ctl"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>`:''}</div>
+  <div class="track" tabindex="0" aria-label="${esc(r.t)} photos">${r.items.map((it,i)=>`<figure class="ph${it[2]?' wide':''}" style="--r:${rot(i+ri)}deg"><img src="${esc(it[0])}" alt="${esc(it[1])}" loading="lazy" draggable="false"><figcaption>${esc(it[1])}</figcaption></figure>`).join('')}</div></div>`).join('');
+render('rows',rows);render('rows-com',com);
+
+// views + hash routing
+const views={bread:'v-bb',examples:'v-ex',community:'v-com'};
+const go=h=>{const v=document.getElementById(views[h]);if(!v)return;v.classList.add('on');requestAnimationFrame(()=>v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+const bbb=document.getElementById('bbbtn'),bbm=document.getElementById('bb-more');
+bbb.addEventListener('click',()=>{bbm.hidden=false;bbb.setAttribute('aria-expanded','true');requestAnimationFrame(()=>bbm.scrollIntoView({behavior:'smooth',block:'center'}))});
+document.querySelectorAll('.cs').forEach(el=>{let sx,sy,ox=0,oy=0,d=false;
+  el.addEventListener('pointerdown',e=>{d=true;sx=e.clientX-ox;sy=e.clientY-oy;el.setPointerCapture(e.pointerId);el.classList.add('dragging');e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(!d)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=ox+'px '+oy+'px'});
+  const end=()=>{d=false;el.classList.remove('dragging')};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)});
+const edge=document.getElementById('edge');
+edge.addEventListener('click',()=>go('bread'));
+edge.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('bread')}});
+const soon=document.getElementById('soon');let st;
+document.getElementById('vtop').addEventListener('click',()=>go('community'));
+document.getElementById('research').addEventListener('click',e=>zoom(e.currentTarget));
+document.getElementById('yt').addEventListener('click',e=>{if(!e.target.closest('a'))zoom(e.currentTarget)});
+
+// carousels: arrows, keys, mouse drag
+document.querySelectorAll('.row').forEach(row=>{
+  const tr=row.querySelector('.track');if(!tr)return;
+  const step=d=>{const f=tr.querySelector('.ph');tr.scrollBy({left:d*((f?f.offsetWidth:300)+28),behavior:'smooth'})};
+  row.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.dir)));
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  let down=false,sx=0,sl=0,moved=0;
+  tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=tr.scrollLeft;tr.setPointerCapture(e.pointerId)});
+  tr.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));if(moved>4)tr.classList.add('drag');tr.scrollLeft=sl-dx});
+  const up=e=>{if(!down)return;down=false;const was=moved;tr.classList.remove('drag');
+    if(was<=4){const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('.ph');if(f)zoom(f)}};
+  tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',()=>{down=false;tr.classList.remove('drag')});
+  tr.addEventListener('click',e=>{const f=e.target.closest('.ph');if(f&&e.pointerType!=='mouse'&&e.detail!==0)zoom(f)});
+});
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
+function zoom(f){const im=f.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=im.alt;lb.classList.add('on')}
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body>
+</html>

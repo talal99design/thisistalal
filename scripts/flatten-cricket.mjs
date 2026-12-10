@@ -11,7 +11,7 @@ cpSync(join(src, '_astro'), join(out, 'assets'), { recursive: true });
 
 const pages = { '': 'index' };
 for (const d of readdirSync(src)) {
-  if (statSync(join(src, d)).isDirectory() && existsSync(join(src, d, 'index.html'))) pages[d] = d;
+  if (d !== 'bridge' && statSync(join(src, d)).isDirectory() && existsSync(join(src, d, 'index.html'))) pages[d] = d;
 }
 
 const fix = (html) => {
@@ -33,4 +33,6 @@ for (const f of readdirSync(join(out, 'assets'))) {
     writeFileSync(fp, readFileSync(fp, 'utf8').replace(/\/_astro\//g, './'));
   }
 }
+// Static interview page (public/bridge) also served at /cricket/bridge/.
+if (existsSync(join('dist', 'bridge'))) cpSync(join('dist', 'bridge'), join(out, 'bridge'), { recursive: true });
 console.log('cricket pages:', Object.values(pages).join(', '));
