@@ -56,7 +56,7 @@ const studies = [
         <div class:list={["sticker tag hs-tag", VARIANT === 'cricket' && "hs-hand"]} data-drag style="--r:-5deg" title="Drag me">
           <span class="tag-top">HELLO<br /><small>my name is</small></span><span class="tag-name">Talal</span>
         </div>
-        <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">designer who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
+        <h1><span class="ln">I’m an engineer turned ai‑native product </span><span class="ln">{VARIANT === 'cricket' ? 'manager' : 'designer'} who wants to design the internet </span><span class="ln">we all fell in love with growing up!</span></h1>
         <div class:list={["badges", VARIANT === 'cricket' && "badges--stack"]}>
           {VARIANT === 'cricket' ? <>
           <div class="sticker visa-label" data-drag style="--r:-4deg" title="Drag me" aria-label="Australia: Permanent Resident (PR), full working rights, approved">
